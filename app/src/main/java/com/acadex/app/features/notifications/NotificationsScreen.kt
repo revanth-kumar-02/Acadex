@@ -34,7 +34,8 @@ import java.util.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotificationsScreen(
-    viewModel: NotificationsViewModel
+    viewModel: NotificationsViewModel,
+    onNavigateToRelatedContent: (id: String?, type: String) -> Unit
 ) {
     val grouped by viewModel.groupedNotifications.collectAsState()
     val prefs by viewModel.preferences.collectAsState()
@@ -157,8 +158,11 @@ fun NotificationsScreen(
                         items(grouped.today, key = { it.id }) { notif ->
                             NotificationCard(
                                 notification = notif,
-                                onRead = { viewModel.markAsRead(notif.id) },
-                                onDelete = { viewModel.deleteNotification(notif.id) }
+                                onDelete = { viewModel.deleteNotification(notif.id) },
+                                onClick = {
+                                    viewModel.markAsRead(notif.id)
+                                    onNavigateToRelatedContent(notif.relatedItemId, notif.type.value)
+                                }
                             )
                         }
                     }
@@ -167,8 +171,11 @@ fun NotificationsScreen(
                         items(grouped.yesterday, key = { it.id }) { notif ->
                             NotificationCard(
                                 notification = notif,
-                                onRead = { viewModel.markAsRead(notif.id) },
-                                onDelete = { viewModel.deleteNotification(notif.id) }
+                                onDelete = { viewModel.deleteNotification(notif.id) },
+                                onClick = {
+                                    viewModel.markAsRead(notif.id)
+                                    onNavigateToRelatedContent(notif.relatedItemId, notif.type.value)
+                                }
                             )
                         }
                     }
@@ -177,8 +184,11 @@ fun NotificationsScreen(
                         items(grouped.earlier, key = { it.id }) { notif ->
                             NotificationCard(
                                 notification = notif,
-                                onRead = { viewModel.markAsRead(notif.id) },
-                                onDelete = { viewModel.deleteNotification(notif.id) }
+                                onDelete = { viewModel.deleteNotification(notif.id) },
+                                onClick = {
+                                    viewModel.markAsRead(notif.id)
+                                    onNavigateToRelatedContent(notif.relatedItemId, notif.type.value)
+                                }
                             )
                         }
                     }
@@ -205,8 +215,8 @@ private fun NotificationSectionHeader(title: String) {
 @Composable
 private fun NotificationCard(
     notification: AppNotification,
-    onRead: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onClick: () -> Unit
 ) {
     val bgColor by animateColorAsState(
         if (!notification.isRead) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f)
@@ -219,13 +229,14 @@ private fun NotificationCard(
         NotificationType.NOTES -> Pair(Icons.Default.Article, Success)
         NotificationType.ANNOUNCEMENT -> Pair(Icons.Default.Campaign, Primary)
         NotificationType.REMINDER -> Pair(Icons.Default.Alarm, MaterialTheme.colorScheme.error)
+        NotificationType.SYSTEM -> Pair(Icons.Default.Info, Secondary)
     }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(bgColor)
-            .clickable { if (!notification.isRead) onRead() }
+            .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.Top
     ) {
@@ -271,6 +282,15 @@ private fun NotificationCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
+            if (!notification.senderName.isNullOrBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "From: ${notification.senderName}",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                )
+            }
             Spacer(Modifier.height(4.dp))
             Text(
                 formatTimestamp(notification.createdAt),

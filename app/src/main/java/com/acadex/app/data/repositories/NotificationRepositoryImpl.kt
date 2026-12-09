@@ -5,12 +5,17 @@ import com.acadex.app.core.auth.SessionManager
 import com.acadex.app.core.constants.AppConstants
 import com.acadex.app.data.models.*
 import com.acadex.app.data.remote.SupabaseApiService
-import kotlinx.coroutines.delay
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.inject.Inject
@@ -19,7 +24,8 @@ import javax.inject.Singleton
 @Singleton
 class NotificationRepositoryImpl @Inject constructor(
     private val supabaseApiService: SupabaseApiService,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val okHttpClient: OkHttpClient
 ) : NotificationRepository {
 
     companion object {
@@ -29,6 +35,11 @@ class NotificationRepositoryImpl @Inject constructor(
 
     private val _notifications = MutableStateFlow<List<AppNotification>>(emptyList())
     private val refreshTrigger = MutableStateFlow(System.currentTimeMillis())
+    
+    private var webSocket: WebSocket? = null
+    private var isRealtimeActive = false
+    private val gson = Gson()
+    private val repositoryScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     private fun triggerRefresh() {
         refreshTrigger.value = System.currentTimeMillis()
@@ -99,6 +110,7 @@ class NotificationRepositoryImpl @Inject constructor(
             _notifications.value = _notifications.value.map {
                 if (it.id == notificationId) it.copy(isRead = true) else it
             }
+            triggerRefresh()
         }
     }
 
@@ -113,6 +125,7 @@ class NotificationRepositoryImpl @Inject constructor(
                 mapOf("is_read" to true)
             )
             _notifications.value = _notifications.value.map { it.copy(isRead = true) }
+            triggerRefresh()
         }
     }
 
@@ -125,6 +138,7 @@ class NotificationRepositoryImpl @Inject constructor(
                 "eq.$notificationId"
             )
             _notifications.value = _notifications.value.filter { it.id != notificationId }
+            triggerRefresh()
         }
     }
 
@@ -135,36 +149,9 @@ class NotificationRepositoryImpl @Inject constructor(
         broadcastTarget: String,
         createdBy: String
     ): Result<Unit> {
-        val token = sessionManager.getAccessToken() ?: return Result.failure(Exception("Not logged in"))
-        return runCatching {
-            // Fetch all users to fan-out notifications based on target matching
-            val allUsers = supabaseApiService.getAllUsers(SUPABASE_API_KEY, "Bearer $token")
-            val targetUserIds = allUsers.filter { user ->
-                val dept = user.department ?: ""
-                val sem = user.semester?.toString() ?: ""
-                isTargetMatched(dept, sem, broadcastTarget)
-            }.map { it.id }
-
-            if (targetUserIds.isEmpty()) {
-                Log.w(TAG, "No users matched broadcast target: $broadcastTarget")
-                return@runCatching
-            }
-
-            val notificationDtos = targetUserIds.map { userId ->
-                NotificationDto(
-                    userId = userId,
-                    title = title,
-                    message = message,
-                    type = type,
-                    broadcastTarget = broadcastTarget,
-                    createdBy = createdBy
-                )
-            }
-
-            supabaseApiService.createNotifications(SUPABASE_API_KEY, "Bearer $token", body = notificationDtos)
-            triggerRefresh()
-            Log.i(TAG, "Created ${notificationDtos.size} notifications for target: $broadcastTarget")
-        }
+        // Automatic notification creation is handled directly in Supabase via database triggers.
+        // Returning success directly.
+        return Result.success(Unit)
     }
 
     override suspend fun getPreferences(): Result<NotificationPreferences> {
@@ -195,15 +182,120 @@ class NotificationRepositoryImpl @Inject constructor(
         }
     }
 
-
     override suspend fun startRealtimeSync() {
-        // Realtime polling already handled by the Flow with 30s refresh.
-        // Full Supabase Realtime via WebSocket would need the Supabase Kotlin SDK.
-        triggerRefresh()
+        if (isRealtimeActive) return
+        isRealtimeActive = true
+        connectWebSocket()
     }
 
     override fun stopRealtimeSync() {
-        // No-op for polling approach
+        isRealtimeActive = false
+        webSocket?.close(1000, "User stopped sync")
+        webSocket = null
+    }
+
+    private fun connectWebSocket() {
+        if (!isRealtimeActive) return
+
+        val token = sessionManager.getAccessToken() ?: return
+        val wsUrl = "${AppConstants.SUPABASE_BASE_URL.replace("https://", "wss://")}realtime/v1/websocket?apikey=${AppConstants.SUPABASE_API_KEY}&token=$token&vsn=1.0.0"
+
+        val request = Request.Builder().url(wsUrl).build()
+
+        webSocket = okHttpClient.newWebSocket(request, object : WebSocketListener() {
+            var heartbeatJob: Job? = null
+
+            override fun onOpen(webSocket: WebSocket, response: Response) {
+                Log.d(TAG, "WebSocket Realtime connection opened")
+                
+                // Join Phoenix Channel for notifications table insert events
+                val joinMessage = mapOf(
+                    "topic" to "realtime:public:notifications",
+                    "event" to "phx_join",
+                    "payload" to mapOf(
+                        "config" to mapOf(
+                            "postgres_changes" to listOf(
+                                mapOf(
+                                    "event" to "INSERT",
+                                    "schema" to "public",
+                                    "table" to "notifications"
+                                )
+                            )
+                        )
+                    ),
+                    "ref" to "1"
+                )
+                webSocket.send(gson.toJson(joinMessage))
+
+                // Send heartbeat every 25 seconds to keep connection alive
+                heartbeatJob = repositoryScope.launch {
+                    var ref = 2
+                    while (isRealtimeActive) {
+                        delay(25000)
+                        val heartbeat = mapOf(
+                            "topic" to "phoenix",
+                            "event" to "heartbeat",
+                            "payload" to emptyMap<String, Any>(),
+                            "ref" to ref.toString()
+                        )
+                        webSocket.send(gson.toJson(heartbeat))
+                        ref++
+                    }
+                }
+            }
+
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                Log.d(TAG, "WebSocket Realtime message: $text")
+                runCatching {
+                    val root = gson.fromJson(text, JsonObject::class.java)
+                    val event = root.get("event")?.asString
+                    if (event == "postgres_changes") {
+                        val payload = root.getAsJsonObject("payload")
+                        val data = payload?.getAsJsonObject("data")
+                        val record = data?.getAsJsonObject("record")
+                        if (record != null) {
+                            val dto = gson.fromJson(record, NotificationDto::class.java)
+                            val currentUserId = sessionManager.getUserId()
+                            // Verify recipient matching (RLS)
+                            if (dto.userId == currentUserId) {
+                                val domainNotif = dto.toDomain()
+                                val currentList = _notifications.value.toMutableList()
+                                if (currentList.none { it.id == domainNotif.id }) {
+                                    currentList.add(0, domainNotif)
+                                    _notifications.value = currentList
+                                    triggerRefresh()
+                                    Log.d(TAG, "Realtime notification added: ${domainNotif.title}")
+                                }
+                            }
+                        }
+                    }
+                }.onFailure {
+                    Log.e(TAG, "Error parsing realtime socket message", it)
+                }
+            }
+
+            override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                Log.d(TAG, "WebSocket Realtime closed: $reason")
+                heartbeatJob?.cancel()
+                reconnect()
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                Log.e(TAG, "WebSocket Realtime error", t)
+                heartbeatJob?.cancel()
+                reconnect()
+            }
+
+            private fun reconnect() {
+                if (isRealtimeActive) {
+                    repositoryScope.launch {
+                        delay(5000)
+                        Log.d(TAG, "Reconnecting WebSocket...")
+                        connectWebSocket()
+                    }
+                }
+            }
+        })
     }
 
     // --- DTO Mappers ---
@@ -216,8 +308,11 @@ class NotificationRepositoryImpl @Inject constructor(
             title = title,
             message = message,
             type = NotificationType.fromValue(type),
+            senderId = senderId,
+            senderName = senderName,
             broadcastTarget = broadcastTarget,
-            createdBy = createdBy,
+            relatedItemId = relatedItemId,
+            relatedItemType = relatedItemType,
             createdAt = parsedTime,
             isRead = isRead
         )
@@ -240,19 +335,5 @@ class NotificationRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             System.currentTimeMillis()
         }
-    }
-
-    private fun isTargetMatched(userDept: String, userSem: String, target: String): Boolean {
-        if (target.isBlank()) return true
-        val cleaned = target.trim()
-        if (cleaned.contains("All", ignoreCase = true)) return true
-        if (!cleaned.contains(userDept, ignoreCase = true)) return false
-        val yearIndex = cleaned.indexOf(" Year ", ignoreCase = true)
-        if (yearIndex == -1) return true  // dept match only
-        val yearStr = cleaned.substring(yearIndex + 6).trim()
-        val targetYear = yearStr.toIntOrNull() ?: return true
-        val semDigit = userSem.firstOrNull { it.isDigit() }?.digitToIntOrNull() ?: return true
-        val userYear = if (userSem.contains("sem", ignoreCase = true)) (semDigit + 1) / 2 else semDigit
-        return userYear == targetYear
     }
 }

@@ -205,7 +205,30 @@ fun NavGraph() {
             }
 
             composable(Screen.Notifications.route) {
-                NotificationsScreen(viewModel = notificationsViewModel)
+                NotificationsScreen(
+                    viewModel = notificationsViewModel,
+                    onNavigateToRelatedContent = { id, type ->
+                        when (type.lowercase()) {
+                            "assignment" -> {
+                                if (!id.isNullOrBlank()) {
+                                    navController.navigate(Screen.AddEditAssignment.createRoute(id))
+                                } else {
+                                    navController.navigate(Screen.Assignments.route)
+                                }
+                            }
+                            "notes" -> {
+                                if (!id.isNullOrBlank()) {
+                                    navController.navigate(Screen.AddEditNote.createRoute(id))
+                                } else {
+                                    navController.navigate(Screen.Notes.route)
+                                }
+                            }
+                            "announcement" -> {
+                                navController.navigate(Screen.Home.route)
+                            }
+                        }
+                    }
+                )
             }
 
             // Detail / Action Screens

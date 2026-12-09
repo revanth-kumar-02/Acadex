@@ -120,10 +120,13 @@ data class NotificationDto(
     @SerializedName("title") val title: String,
     @SerializedName("message") val message: String,
     @SerializedName("type") val type: String,
+    @SerializedName("sender_id") val senderId: String? = null,
+    @SerializedName("sender_name") val senderName: String? = null,
     @SerializedName("broadcast_target") val broadcastTarget: String? = null,
-    @SerializedName("created_by") val createdBy: String? = null,
-    @SerializedName("created_at") val createdAt: String? = null,
-    @SerializedName("is_read") val isRead: Boolean = false
+    @SerializedName("related_item_id") val relatedItemId: String? = null,
+    @SerializedName("related_item_type") val relatedItemType: String? = null,
+    @SerializedName("is_read") val isRead: Boolean = false,
+    @SerializedName("created_at") val createdAt: String? = null
 )
 
 data class NotificationPreferencesDto(

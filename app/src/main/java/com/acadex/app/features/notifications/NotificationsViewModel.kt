@@ -122,6 +122,11 @@ class NotificationsViewModel @Inject constructor(
         return GroupedNotifications(today, yesterday, earlier)
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        notificationRepository.stopRealtimeSync()
+    }
+
     companion object {
         private const val TAG = "NotificationsViewModel"
     }
