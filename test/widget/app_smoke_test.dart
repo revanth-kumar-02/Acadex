@@ -9,12 +9,12 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: AcadexApp()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Acadex'), findsOneWidget);
-    expect(find.text('Acadex Foundation'), findsOneWidget);
+    expect(find.text('Class'), findsOneWidget);
+    expect(find.text('Good morning!'), findsOneWidget);
 
     await tester.tap(find.text('Assignments'));
     await tester.pumpAndSettle();
-    expect(find.text('Open Assignment Details'), findsOneWidget);
+    expect(find.text('All coursework'), findsOneWidget);
 
     await tester.tap(find.text('Notes'));
     await tester.pumpAndSettle();
