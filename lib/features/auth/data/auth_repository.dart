@@ -1,0 +1,144 @@
+import 'package:acadex/core/config/supabase_config.dart';
+import 'package:acadex/core/errors/app_exception.dart';
+import 'package:acadex/features/auth/model/student_profile.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+abstract interface class AuthRepository {
+  Future<StudentProfile?> getCurrentProfile();
+  Future<StudentProfile> signIn({
+    required String email,
+    required String password,
+  });
+  Future<StudentProfile> register({
+    required String fullName,
+    required String email,
+    required String rollNumber,
+    required String password,
+  });
+  Future<void> sendPasswordReset(String email);
+  Future<StudentProfile> updateProfileName(String fullName);
+  Future<void> signOut();
+}
+
+class SupabaseAuthRepository implements AuthRepository {
+  SupabaseClient get _client {
+    if (!SupabaseConfig.isConfigured) {
+      throw const AppException(
+        'Supabase is not configured yet. Provide SUPABASE_URL and SUPABASE_ANON_KEY.',
+      );
+    }
+    return Supabase.instance.client;
+  }
+
+  @override
+  Future<StudentProfile?> getCurrentProfile() async {
+    if (!SupabaseConfig.isConfigured) return null;
+    final user = _client.auth.currentUser;
+    if (user == null) return null;
+    return _fetchProfile(user.id);
+  }
+
+  @override
+  Future<StudentProfile> signIn({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.auth.signInWithPassword(
+        email: email.trim(),
+        password: password,
+      );
+      final user = response.user;
+      if (user == null) {
+        throw const AppException('Unable to sign in. Please try again.');
+      }
+      final profile = await _fetchProfile(user.id);
+      if (profile == null || !profile.isApproved) {
+        await _client.auth.signOut();
+        throw const AppException(
+          'Your account is not approved for this class.',
+        );
+      }
+      return profile;
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<StudentProfile> register({
+    required String fullName,
+    required String email,
+    required String rollNumber,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.auth.signUp(
+        email: email.trim(),
+        password: password,
+        data: {
+          'full_name': fullName.trim(),
+          'roll_number': rollNumber.trim(),
+        },
+      );
+      final user = response.user;
+      if (user == null) {
+        throw const AppException('Registration failed. Please try again.');
+      }
+      final profile = await _fetchProfile(user.id);
+      if (profile == null) {
+        throw const AppException(
+          'Registration succeeded. Please verify your email and log in.',
+        );
+      }
+      return profile;
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _client.auth.resetPasswordForEmail(email.trim());
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<StudentProfile> updateProfileName(String fullName) async {
+    try {
+      final user = _client.auth.currentUser;
+      if (user == null) {
+        throw const AppException('Session expired. Please log in again.');
+      }
+      await _client
+          .from('profiles')
+          .update({'full_name': fullName.trim()}).eq('id', user.id);
+      final updated = await _fetchProfile(user.id);
+      if (updated == null) {
+        throw const AppException('Unable to reload profile.');
+      }
+      return updated;
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<void> signOut() async {
+    if (!SupabaseConfig.isConfigured) return;
+    await _client.auth.signOut();
+  }
+
+  Future<StudentProfile?> _fetchProfile(String userId) async {
+    final data = await _client
+        .from('profiles')
+        .select('*, classes(name, semester), class_memberships(role, status)')
+        .eq('id', userId)
+        .maybeSingle();
+    if (data == null) return null;
+    return StudentProfile.fromJson(data);
+  }
+}

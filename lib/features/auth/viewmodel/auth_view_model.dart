@@ -1,0 +1,71 @@
+import 'package:acadex/features/auth/data/auth_repository.dart';
+import 'package:acadex/features/auth/model/student_profile.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return SupabaseAuthRepository();
+});
+
+class AuthViewModel extends AsyncNotifier<StudentProfile?> {
+  @override
+  Future<StudentProfile?> build() async {
+    return ref.read(authRepositoryProvider).getCurrentProfile();
+  }
+
+  Future<bool> signIn({
+    required String email,
+    required String password,
+  }) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(
+      () => ref.read(authRepositoryProvider).signIn(
+            email: email,
+            password: password,
+          ),
+    );
+    return !state.hasError && state.value != null;
+  }
+
+  Future<bool> register({
+    required String fullName,
+    required String email,
+    required String rollNumber,
+    required String password,
+  }) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(
+      () => ref.read(authRepositoryProvider).register(
+            fullName: fullName,
+            email: email,
+            rollNumber: rollNumber,
+            password: password,
+          ),
+    );
+    return !state.hasError && state.value != null;
+  }
+
+  Future<String?> sendPasswordReset(String email) async {
+    try {
+      await ref.read(authRepositoryProvider).sendPasswordReset(email);
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
+  Future<void> updateName(String fullName) async {
+    final updated =
+        await ref.read(authRepositoryProvider).updateProfileName(fullName);
+    state = AsyncData(updated);
+  }
+
+  Future<void> signOut() async {
+    await ref.read(authRepositoryProvider).signOut();
+    state = const AsyncData(null);
+  }
+}
+
+final authViewModelProvider =
+    AsyncNotifierProvider<AuthViewModel, StudentProfile?>(
+  AuthViewModel.new,
+);
