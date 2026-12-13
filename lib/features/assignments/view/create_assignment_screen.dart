@@ -38,18 +38,16 @@ class _CreateAssignmentScreenState
   }
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: Validators.allowedAssignmentExtensions.toList(),
-      withData: true,
     );
-    if (result == null || result.files.isEmpty) return;
-    final file = result.files.first;
-    final bytes = file.bytes;
-    if (bytes == null) return;
+    if (files.isEmpty) return;
+    final file = files.first;
+    final bytes = await file.readAsBytes();
     final err = Validators.validateFile(
       fileName: file.name,
-      sizeBytes: file.size,
+      sizeBytes: bytes.length,
       allowedExtensions: Validators.allowedAssignmentExtensions,
     );
     if (err != null) {
