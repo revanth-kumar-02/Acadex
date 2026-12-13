@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class — Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c140d2ba84d24431===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-highlight': '#E9B66B',
+        'on-amber-highlight': '#172B26',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'success': '#205E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#172B26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#20342F',
+        'light-sage': '#DCE9DF',
+        'light-on-sage': '#172B26',
+        'light-accent': '#E9B66B',
+        'light-on-accent': '#172B26',
+        'light-accent-soft': '#FFEEDB',
+        'light-on-accent-soft': '#442B00',
+        'light-background': '#F7F8F5',
+        'light-on-background': '#172B26',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172B26',
+        'light-surface-warm': '#F4EFE6',
+        'light-on-surface-warm': '#172B26',
+        'light-surface-container': '#ECF2EE',
+        'light-on-surface-container': '#172B26',
+        'light-secondary-text': '#66736B',
+        'light-outline': '#DEE4E0',
+        'light-outline-strong': '#C2C8C5',
+        'dark-primary': '#DCE9DF',
+        'dark-on-primary': '#101A16',
+        'dark-primary-hover': '#B5CBC4',
+        'dark-sage': '#294236',
+        'dark-on-sage': '#F0F4F0',
+        'dark-accent': '#294236',
+        'dark-on-accent': '#F0F4F0',
+        'dark-accent-soft': '#442B00',
+        'dark-on-accent-soft': '#FFDDB1',
+        'dark-background': '#101A16',
+        'dark-on-background': '#F0F4F0',
+        'dark-surface': '#1B2922',
+        'dark-on-surface': '#F0F4F0',
+        'dark-surface-warm': '#262B25',
+        'dark-on-surface-warm': '#F0F4F0',
+        'dark-surface-container': '#20342B',
+        'dark-on-surface-container': '#F0F4F0',
+        'dark-secondary-text': '#AAB8AF',
+        'dark-outline': '#2C3E35',
+        'dark-outline-strong': '#3E5248',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-sage selection:text-light-on-sage">
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col relative pb-24">
+
+    <!-- Top App Header (Matches Class Shell) -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background px-page-margin pt-gutter-lg pb-gutter-md border-b border-light-outline/60 dark:border-dark-outline/60">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="2.5" stroke="currentColor" stroke-width="2"></rect>
+              <rect x="13" y="4" width="8" height="16" rx="2.5" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M9 12H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight" data-design-text-token="title-lg">Class</span>
+        </div>
+
+        <!-- Header Actions: Upload Notes & Notifications -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-upload-sheet" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Upload</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications, 3 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-accent dark:bg-amber-highlight ring-2 ring-light-surface dark:ring-dark-surface"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Page Title & Subtitle -->
+      <div class="mt-gutter-lg flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Notes</h1>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm border border-light-outline dark:border-dark-outline tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            </span>
+          </div>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">2nd Year CSE</span>
+        </div>
+        <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-md">Study resources shared by your class</p>
+      </div>
+
+      <!-- Search Field -->
+      <div class="mt-gutter-md relative">
+        <label for="notes-search" class="sr-only">Search notes</label>
+        <span class="material-symbols-outlined text-title-lg text-light-secondary-text dark:text-dark-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="notes-search" type="search" placeholder="Search notes, subjects, or uploaders..." class="w-full pl-10 pr-gutter-lg py-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-secondary-text dark:placeholder:text-dark-secondary-text font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change">
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Subject Filters -->
+      <section aria-label="Filter notes by subject">
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+          <button type="button" data-subject-filter="all" class="subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" data-subject-filter="Computer Networks" class="subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Computer Networks</span>
+          </button>
+          <button type="button" data-subject-filter="Operating Systems" class="subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Operating Systems</span>
+          </button>
+          <button type="button" data-subject-filter="Database Management Systems" class="subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Database Management Systems</span>
+          </button>
+          <button type="button" data-subject-filter="Software Engineering" class="subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Software Engineering</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Document Section -->
+      <section aria-labelledby="featured-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="featured-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Featured upload</h2>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Latest</span>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-sage dark:bg-dark-sage border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline">
+              <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">PDF · 2.4 MB</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-sage dark:text-dark-secondary-text tabular-nums" data-design-text-token="label-sm">23 June</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-sage dark:text-dark-secondary-text" data-design-text-token="label-sm">Computer Networks</span>
+            <h3 class="font-headline text-headline-sm text-light-on-sage dark:text-dark-on-sage text-balance" data-design-text-token="headline-sm">Unit 3 — Computer Networks</h3>
+            <p class="font-body text-body-md text-light-on-sage dark:text-dark-secondary-text" data-design-text-token="body-md">Uploaded by Revanth</p>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+            <button type="button" data-doc-title="Unit 3 — Computer Networks" data-doc-meta="Computer Networks · PDF · 2.4 MB · Uploaded by Revanth on 23 June" class="open-doc-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Open document</span>
+            </button>
+
+            <button type="button" aria-label="Download Unit 3 Computer Networks PDF" class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Recent Uploads Section -->
+      <section aria-labelledby="recent-uploads-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="recent-uploads-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Recent uploads</h2>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="notes-count" class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="label-sm">4 files</span>
+            <button id="toggle-loading-demo" type="button" aria-label="Refresh notes list" class="w-8 h-8 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-secondary-text dark:text-dark-secondary-text flex items-center justify-center hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <div id="loading-state" hidden aria-live="polite" aria-label="Loading notes" class="flex flex-col gap-gutter-md">
+          <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex items-center gap-gutter-md animate-pulse">
+            <div class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container shrink-0"></div>
+            <div class="flex-1 flex flex-col gap-gutter-sm">
+              <div class="h-4 w-3/4 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+              <div class="h-3 w-1/2 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+            </div>
+          </div>
+          <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex items-center gap-gutter-md animate-pulse">
+            <div class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container shrink-0"></div>
+            <div class="flex-1 flex flex-col gap-gutter-sm">
+              <div class="h-4 w-2/3 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+              <div class="h-3 w-1/2 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Cards List -->
+        <div id="notes-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Document 1: PDF -->
+          <article data-subject="Computer Networks" data-title="Unit 3 — Computer Networks" data-uploader="Revanth" class="note-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-11 h-11 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
+            </div>
+
+            <button type="button" data-doc-title="Unit 3 — Computer Networks" data-doc-meta="Computer Networks · PDF · 2.4 MB · Uploaded by Revanth on 23 June" class="open-doc-btn flex-1 min-w-0 flex flex-col gap-gutter-xs text-left">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm font-mono text-mono-sm" data-design-text-token="mono-sm">PDF</span>
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Computer Networks</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Unit 3 — Computer Networks</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">
+                Revanth · 23 June · 2.4 MB
+              </p>
+            </button>
+
+            <button type="button" aria-label="More options for Unit 3 — Computer Networks" class="doc-more-btn w-9 h-9 shrink-0 rounded-full text-light-secondary-text dark:text-dark-secondary-text hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+            </button>
+          </article>
+
+          <!-- Document 2: SLIDES / PPTX -->
+          <article data-subject="Operating Systems" data-title="Operating Systems — Process Management" data-uploader="Ananya" class="note-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-11 h-11 shrink-0 rounded-md bg-light-sage dark:bg-dark-sage border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-sage dark:text-dark-on-sage">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">slideshow</span>
+            </div>
+
+            <button type="button" data-doc-title="Operating Systems — Process Management" data-doc-meta="Operating Systems · PPTX · 4.1 MB · Uploaded by Ananya on 22 June" class="open-doc-btn flex-1 min-w-0 flex flex-col gap-gutter-xs text-left">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage font-mono text-mono-sm" data-design-text-token="mono-sm">PPTX</span>
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Operating Systems</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Operating Systems — Process Management</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">
+                Ananya · 22 June · 4.1 MB
+              </p>
+            </button>
+
+            <button type="button" aria-label="More options for Operating Systems — Process Management" class="doc-more-btn w-9 h-9 shrink-0 rounded-full text-light-secondary-text dark:text-dark-secondary-text hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+            </button>
+          </article>
+
+          <!-- Document 3: PDF -->
+          <article data-subject="Database Management Systems" data-title="DBMS — Normalization Notes" data-uploader="Karthik" class="note-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-11 h-11 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
+            </div>
+
+            <button type="button" data-doc-title="DBMS — Normalization Notes" data-doc-meta="Database Management Systems · PDF · 1.8 MB · Uploaded by Karthik on 21 June" class="open-doc-btn flex-1 min-w-0 flex flex-col gap-gutter-xs text-left">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm font-mono text-mono-sm" data-design-text-token="mono-sm">PDF</span>
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Database Management Systems</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">DBMS — Normalization Notes</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">
+                Karthik · 21 June · 1.8 MB
+              </p>
+            </button>
+
+            <button type="button" aria-label="More options for DBMS — Normalization Notes" class="doc-more-btn w-9 h-9 shrink-0 rounded-full text-light-secondary-text dark:text-dark-secondary-text hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+            </button>
+          </article>
+
+          <!-- Document 4: DOCX -->
+          <article data-subject="Software Engineering" data-title="Software Engineering — Unit 2 Notes" data-uploader="Meera" class="note-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-11 h-11 shrink-0 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+            </div>
+
+            <button type="button" data-doc-title="Software Engineering — Unit 2 Notes" data-doc-meta="Software Engineering · DOCX · 940 KB · Uploaded by Meera on 19 June" class="open-doc-btn flex-1 min-w-0 flex flex-col gap-gutter-xs text-left">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container font-mono text-mono-sm" data-design-text-token="mono-sm">DOCX</span>
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Software Engineering</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Software Engineering — Unit 2 Notes</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">
+                Meera · 19 June · 940 KB
+              </p>
+            </button>
+
+            <button type="button" aria-label="More options for Software Engineering — Unit 2 Notes" class="doc-more-btn w-9 h-9 shrink-0 rounded-full text-light-secondary-text dark:text-dark-secondary-text hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+            </button>
+          </article>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">No study notes found</h3>
+            <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text max-w-prose" data-design-text-token="body-md">
+              No uploaded documents match your search or selected subject.
+            </p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Show all notes</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Material 3 · 5 Destinations · Notes Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-[430px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments/Assignments.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Assignments</span>
+          </a>
+        </li>
+        <li>
+          <a href="#notes" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="w-12 h-7 rounded-full bg-light-sage dark:bg-dark-sage text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+            </span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Notes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#notifications" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Document Details Bottom Sheet -->
+    <div id="doc-sheet-backdrop" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-light-primary/40 dark:bg-dark-background/70 flex items-end">
+      <div role="dialog" aria-modal="true" aria-labelledby="doc-sheet-title" class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="doc-sheet-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Document Title</h2>
+            <p id="doc-sheet-meta" class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-md">Details</p>
+          </div>
+          <button id="close-doc-sheet" type="button" aria-label="Close document details" class="w-9 h-9 shrink-0 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <button type="button" id="doc-download-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Document</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Upload Notes Bottom Sheet -->
+    <div id="upload-sheet-backdrop" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-light-primary/40 dark:bg-dark-background/70 flex items-end">
+      <div role="dialog" aria-modal="true" aria-labelledby="upload-sheet-title" class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="upload-sheet-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Upload study notes</h2>
+          <button id="close-upload-sheet" type="button" aria-label="Close upload form" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="upload-title" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Document title</label>
+            <input id="upload-title" type="text" placeholder="e.g. Unit 4 — Transport Layer" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="upload-subject" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Subject</label>
+            <select id="upload-subject" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <option>Computer Networks</option>
+              <option>Operating Systems</option>
+              <option>Database Management Systems</option>
+              <option>Software Engineering</option>
+            </select>
+          </div>
+
+          <div class="rounded-lg border border-dashed border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">cloud_upload</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Select PDF, PPTX, or DOCX</span>
+            <span class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-sm">Max file size 25 MB</span>
+          </div>
+
+          <button type="button" id="submit-upload-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Share with class</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let activeSubject = 'all';
+      let searchQuery = '';
+
+      const subjectChips = document.querySelectorAll('.subject-chip');
+      const searchInput = document.getElementById('notes-search');
+      const cards = document.querySelectorAll('.note-card');
+      const notesList = document.getElementById('notes-list');
+      const loadingState = document.getElementById('loading-state');
+      const emptyState = document.getElementById('empty-state');
+      const notesCount = document.getElementById('notes-count');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const refreshBtn = document.getElementById('toggle-loading-demo');
+
+      function applyFilters() {
+        let count = 0;
+        const q = searchQuery.trim().toLowerCase();
+
+        cards.forEach(function (card) {
+          const subject = card.getAttribute('data-subject');
+          const title = card.getAttribute('data-title').toLowerCase();
+          const uploader = card.getAttribute('data-uploader').toLowerCase();
+
+          const matchesSubject = activeSubject === 'all' || subject === activeSubject;
+          const matchesSearch = !q || title.includes(q) || subject.toLowerCase().includes(q) || uploader.includes(q);
+
+          if (matchesSubject && matchesSearch) {
+            card.removeAttribute('hidden');
+            count += 1;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (notesCount) {
+          notesCount.textContent = count + (count === 1 ? ' file' : ' files');
+        }
+        if (emptyState) {
+          if (count === 0) {
+            emptyState.removeAttribute('hidden');
+          } else {
+            emptyState.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      subjectChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeSubject = chip.getAttribute('data-subject-filter');
+          subjectChips.forEach(function (c) {
+            const isActive = c === chip;
+            c.className = isActive
+              ? 'subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'subject-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeSubject = 'all';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          subjectChips[0].click();
+        });
+      }
+
+      if (refreshBtn && loadingState && notesList) {
+        refreshBtn.addEventListener('click', function () {
+          notesList.setAttribute('hidden', '');
+          emptyState.setAttribute('hidden', '');
+          loadingState.removeAttribute('hidden');
+          setTimeout(function () {
+            loadingState.setAttribute('hidden', '');
+            notesList.removeAttribute('hidden');
+            applyFilters();
+          }, 900);
+        });
+      }
+
+      // Document details sheet
+      const docBackdrop = document.getElementById('doc-sheet-backdrop');
+      const docTitle = document.getElementById('doc-sheet-title');
+      const docMeta = document.getElementById('doc-sheet-meta');
+      const closeDocBtn = document.getElementById('close-doc-sheet');
+
+      document.querySelectorAll('.open-doc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (docTitle) docTitle.textContent = btn.getAttribute('data-doc-title') || '';
+          if (docMeta) docMeta.textContent = btn.getAttribute('data-doc-meta') || '';
+          if (docBackdrop) docBackdrop.removeAttribute('hidden');
+        });
+      });
+
+      if (closeDocBtn && docBackdrop) {
+        closeDocBtn.addEventListener('click', function () {
+          docBackdrop.setAttribute('hidden', '');
+        });
+        docBackdrop.addEventListener('click', function (e) {
+          if (e.target === docBackdrop) docBackdrop.setAttribute('hidden', '');
+        });
+      }
+
+      // Upload notes sheet
+      const openUploadBtn = document.getElementById('open-upload-sheet');
+      const closeUploadBtn = document.getElementById('close-upload-sheet');
+      const submitUploadBtn = document.getElementById('submit-upload-btn');
+      const uploadBackdrop = document.getElementById('upload-sheet-backdrop');
+
+      if (openUploadBtn && closeUploadBtn && uploadBackdrop) {
+        openUploadBtn.addEventListener('click', function () {
+          uploadBackdrop.removeAttribute('hidden');
+        });
+        closeUploadBtn.addEventListener('click', function () {
+          uploadBackdrop.setAttribute('hidden', '');
+        });
+        if (submitUploadBtn) {
+          submitUploadBtn.addEventListener('click', function () {
+            uploadBackdrop.setAttribute('hidden', '');
+          });
+        }
+        uploadBackdrop.addEventListener('click', function (e) {
+          if (e.target === uploadBackdrop) uploadBackdrop.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

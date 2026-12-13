@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class — Note Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c140d2ba84d24431===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-highlight': '#E9B66B',
+        'on-amber-highlight': '#172B26',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'success': '#205E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#172B26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#20342F',
+        'light-sage': '#DCE9DF',
+        'light-on-sage': '#172B26',
+        'light-accent': '#E9B66B',
+        'light-on-accent': '#172B26',
+        'light-accent-soft': '#FFEEDB',
+        'light-on-accent-soft': '#442B00',
+        'light-background': '#F7F8F5',
+        'light-on-background': '#172B26',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172B26',
+        'light-surface-warm': '#F4EFE6',
+        'light-on-surface-warm': '#172B26',
+        'light-surface-container': '#ECF2EE',
+        'light-on-surface-container': '#172B26',
+        'light-secondary-text': '#66736B',
+        'light-outline': '#DEE4E0',
+        'light-outline-strong': '#C2C8C5',
+        'dark-primary': '#DCE9DF',
+        'dark-on-primary': '#101A16',
+        'dark-primary-hover': '#B5CBC4',
+        'dark-sage': '#294236',
+        'dark-on-sage': '#F0F4F0',
+        'dark-accent': '#294236',
+        'dark-on-accent': '#F0F4F0',
+        'dark-accent-soft': '#442B00',
+        'dark-on-accent-soft': '#FFDDB1',
+        'dark-background': '#101A16',
+        'dark-on-background': '#F0F4F0',
+        'dark-surface': '#1B2922',
+        'dark-on-surface': '#F0F4F0',
+        'dark-surface-warm': '#262B25',
+        'dark-on-surface-warm': '#F0F4F0',
+        'dark-surface-container': '#20342B',
+        'dark-on-surface-container': '#F0F4F0',
+        'dark-secondary-text': '#AAB8AF',
+        'dark-outline': '#2C3E35',
+        'dark-outline-strong': '#3E5248',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-sage selection:text-light-on-sage">
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col relative pb-28">
+
+    <!-- 1. Contextual Detail Header (Matches Assignment Details Shell) -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background px-page-margin py-gutter-md border-b border-light-outline/60 dark:border-dark-outline/60 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- Back Button -->
+        <!-- COMPONENT: button-icon -->
+        <a href="../notes/Notes.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Notes Library" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <h1 class="font-headline text-title-lg text-light-on-background dark:text-dark-on-background truncate" data-design-text-token="title-lg">Note Details</h1>
+      </div>
+
+      <!-- More Options -->
+      <div class="relative shrink-0">
+        <button id="more-options-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More document options" aria-expanded="false" aria-controls="more-options-menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">more_vert</span>
+        </button>
+
+        <div id="more-options-menu" role="menu" hidden class="absolute right-0 mt-gutter-sm w-48 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-md p-gutter-xs flex flex-col gap-gutter-xs z-30">
+          <button type="button" role="menuitem" class="menu-action w-full px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true">bookmark_border</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Save for offline</span>
+          </button>
+          <button type="button" role="menuitem" class="menu-action w-full px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true">link</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Copy resource link</span>
+          </button>
+          <button type="button" role="menuitem" id="menu-fullscreen-btn" class="w-full px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true">fullscreen</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Full-screen reader</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- 2. Document Information -->
+      <section aria-labelledby="doc-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <!-- Subject Badge -->
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Computer Networks</span>
+          </span>
+
+          <!-- PDF File Badge -->
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm border border-light-outline dark:border-dark-outline">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">picture_as_pdf</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">PDF · 2.4 MB</span>
+          </span>
+        </div>
+
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-12 h-12 shrink-0 rounded-lg bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 id="doc-title" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background text-balance" data-design-text-token="headline-md">
+              Unit 3 — Computer Networks
+            </h2>
+            <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">
+              Uploaded 23 June
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Document Preview (Mobile PDF Viewer) -->
+      <section aria-labelledby="preview-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h3 id="preview-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Preview</h3>
+          <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">Page 1 of 12</span>
+        </div>
+
+        <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-md">
+          <!-- PDF Viewer Toolbar -->
+          <div class="flex items-center justify-between gap-gutter-sm bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline dark:border-dark-outline px-gutter-md py-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">1 / 12</span>
+
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="zoom-out-btn" aria-label="Zoom out" class="w-8 h-8 rounded-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_out</span>
+              </button>
+              <span id="zoom-level" class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums px-gutter-xs" data-design-text-token="mono-sm">100%</span>
+              <button type="button" id="zoom-in-btn" aria-label="Zoom in" class="w-8 h-8 rounded-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+
+            <button type="button" id="open-fullscreen-btn" aria-label="Open full-screen preview" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fullscreen</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Expand</span>
+            </button>
+          </div>
+
+          <!-- Simulated PDF Page 1 (Paper Surface) -->
+          <div class="overflow-hidden rounded-md border border-light-outline dark:border-dark-outline bg-light-surface shadow-sm">
+            <div id="pdf-page-content" class="p-gutter-lg text-light-primary flex flex-col gap-gutter-md origin-top transition-transform duration-state-change">
+              <!-- Page Header -->
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline">
+                <span class="font-mono text-mono-sm text-light-secondary-text" data-design-text-token="mono-sm">CS304 · COMPUTER NETWORKS</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text" data-design-text-token="mono-sm">UNIT 3</span>
+              </div>
+
+              <!-- Unit 3 Title -->
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Unit 3: Network Layer &amp; Routing</h4>
+                <p class="font-body text-body-sm text-light-secondary-text" data-design-text-token="body-sm">
+                  Lecture Notes · Packet Forwarding &amp; IP Addressing
+                </p>
+              </div>
+
+              <!-- Section 3.1 -->
+              <div class="flex flex-col gap-gutter-xs">
+                <h5 class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">3.1 IPv4 Packet Forwarding</h5>
+                <p class="font-body text-body-sm text-light-primary leading-relaxed" data-design-text-token="body-sm">
+                  The network layer moves packets from a sending host to a receiving host across intermediate routers. Each router inspects the destination IP prefix and consults its forwarding table via longest-prefix matching.
+                </p>
+              </div>
+
+              <!-- Structured Diagram inside PDF -->
+              <div class="rounded-md bg-light-background border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary-text" data-design-text-token="mono-sm">FIG 3.1 — HOP-BY-HOP ROUTING PATH</span>
+                <div class="grid grid-cols-3 items-center gap-gutter-xs text-center">
+                  <div class="rounded-sm bg-light-sage border border-light-outline py-gutter-sm px-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary block" data-design-text-token="mono-sm">Host A</span>
+                    <span class="font-body text-body-sm text-light-on-sage" data-design-text-token="body-sm">10.0.1.4</span>
+                  </div>
+                  <div class="rounded-sm bg-light-surface border border-light-outline py-gutter-sm px-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary block" data-design-text-token="mono-sm">Router R1</span>
+                    <span class="font-body text-body-sm text-light-secondary-text" data-design-text-token="body-sm">LPM Lookup</span>
+                  </div>
+                  <div class="rounded-sm bg-light-surface-warm border border-light-outline py-gutter-sm px-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary block" data-design-text-token="mono-sm">Host B</span>
+                    <span class="font-body text-body-sm text-light-on-surface-warm" data-design-text-token="body-sm">10.0.4.9</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3.2 -->
+              <div class="flex flex-col gap-gutter-xs">
+                <h5 class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">3.2 Routing Algorithms</h5>
+                <p class="font-body text-body-sm text-light-primary leading-relaxed" data-design-text-token="body-sm">
+                  Link-state routing (OSPF) broadcasts complete topology state to all nodes, while distance-vector routing (RIP) exchanges periodic neighbor vectors via Bellman-Ford updates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Document Description -->
+      <section aria-labelledby="about-heading" class="flex flex-col gap-gutter-sm">
+        <h3 id="about-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">About this resource</h3>
+        <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm">
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+            Study material covering the Unit 3 concepts of Computer Networks.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Uploader Information -->
+      <section aria-labelledby="uploader-heading" class="flex flex-col gap-gutter-sm">
+        <h3 id="uploader-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Uploaded by</h3>
+        <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 shrink-0 rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage flex items-center justify-center font-headline text-title-md">
+              R
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Revanth</span>
+              <span class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">Uploaded on 23 June</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Fixed Bottom Actions (Primary: Download PDF · Secondary: Share document) -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-[430px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-page-margin py-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <!-- Secondary Action -->
+        <!-- COMPONENT: button-secondary -->
+        <button id="share-doc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Share</span>
+        </button>
+
+        <!-- Primary Action -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="download-pdf-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Download PDF</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Full-Screen PDF Preview Modal -->
+    <div id="fullscreen-modal" hidden role="dialog" aria-modal="true" aria-labelledby="fullscreen-title" class="fixed inset-0 z-50 max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col">
+      <div class="px-page-margin py-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col min-w-0">
+          <h2 id="fullscreen-title" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Unit 3 — Computer Networks</h2>
+          <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">Page 1 / 12 · PDF</span>
+        </div>
+        <button id="close-fullscreen-btn" type="button" aria-label="Close full-screen preview" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-page-margin">
+        <div class="rounded-lg bg-light-surface border border-light-outline shadow-sm p-gutter-xl text-light-primary flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline">
+            <span class="font-mono text-mono-sm text-light-secondary-text" data-design-text-token="mono-sm">CS304 · COMPUTER NETWORKS</span>
+            <span class="font-mono text-mono-sm text-light-secondary-text" data-design-text-token="mono-sm">UNIT 3</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Unit 3: Network Layer &amp; Routing</h3>
+          <p class="font-body text-body-md text-light-primary leading-relaxed" data-design-text-token="body-md">
+            The network layer moves packets from a sending host to a receiving host across intermediate routers. Each router inspects the destination IP prefix and consults its forwarding table via longest-prefix matching.
+          </p>
+          <p class="font-body text-body-md text-light-primary leading-relaxed" data-design-text-token="body-md">
+            Link-state routing (OSPF) broadcasts complete topology state to all nodes, while distance-vector routing (RIP) exchanges periodic neighbor vectors via Bellman-Ford updates.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Feedback Toast -->
+    <div id="action-toast" hidden role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md flex items-center gap-gutter-sm whitespace-nowrap">
+      <span class="material-symbols-outlined text-title-md text-light-accent dark:text-amber-highlight" aria-hidden="true">check_circle</span>
+      <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Downloading Unit 3 — Computer Networks.pdf</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const moreBtn = document.getElementById('more-options-btn');
+      const moreMenu = document.getElementById('more-options-menu');
+      const toast = document.getElementById('action-toast');
+      const toastMessage = document.getElementById('toast-message');
+      const zoomOutBtn = document.getElementById('zoom-out-btn');
+      const zoomInBtn = document.getElementById('zoom-in-btn');
+      const zoomLevel = document.getElementById('zoom-level');
+      const pdfPage = document.getElementById('pdf-page-content');
+      const openFullBtn = document.getElementById('open-fullscreen-btn');
+      const menuFullBtn = document.getElementById('menu-fullscreen-btn');
+      const closeFullBtn = document.getElementById('close-fullscreen-btn');
+      const fullModal = document.getElementById('fullscreen-modal');
+      const downloadBtn = document.getElementById('download-pdf-btn');
+      const shareBtn = document.getElementById('share-doc-btn');
+
+      let currentZoom = 100;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toast.removeAttribute('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.setAttribute('hidden', '');
+        }, 2400);
+      }
+
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = moreMenu.hasAttribute('hidden');
+          if (isHidden) {
+            moreMenu.removeAttribute('hidden');
+            moreBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            moreMenu.setAttribute('hidden', '');
+            moreBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!moreMenu.contains(e.target) && e.target !== moreBtn) {
+            moreMenu.setAttribute('hidden', '');
+            moreBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.querySelectorAll('.menu-action').forEach(function (item) {
+          item.addEventListener('click', function () {
+            moreMenu.setAttribute('hidden', '');
+            moreBtn.setAttribute('aria-expanded', 'false');
+            showToast(item.textContent.trim());
+          });
+        });
+      }
+
+      function updateZoom(delta) {
+        currentZoom = Math.min(130, Math.max(80, currentZoom + delta));
+        if (zoomLevel) zoomLevel.textContent = currentZoom + '%';
+        if (pdfPage) pdfPage.style.transform = 'scale(' + (currentZoom / 100) + ')';
+      }
+
+      if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { updateZoom(-10); });
+      if (zoomInBtn) zoomInBtn.addEventListener('click', function () { updateZoom(10); });
+
+      function openFullscreen() {
+        if (moreMenu) moreMenu.setAttribute('hidden', '');
+        if (fullModal) fullModal.removeAttribute('hidden');
+      }
+
+      if (openFullBtn) openFullBtn.addEventListener('click', openFullscreen);
+      if (menuFullBtn) menuFullBtn.addEventListener('click', openFullscreen);
+      if (closeFullBtn && fullModal) {
+        closeFullBtn.addEventListener('click', function () {
+          fullModal.setAttribute('hidden', '');
+        });
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', function () {
+          showToast('Downloading Unit 3 — Computer Networks.pdf');
+        });
+      }
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          showToast('Share sheet opened for Unit 3 notes');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class — Upload Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c140d2ba84d24431===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-highlight': '#E9B66B',
+        'on-amber-highlight': '#172B26',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'success': '#205E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#172B26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#20342F',
+        'light-sage': '#DCE9DF',
+        'light-on-sage': '#172B26',
+        'light-accent': '#E9B66B',
+        'light-on-accent': '#172B26',
+        'light-accent-soft': '#FFEEDB',
+        'light-on-accent-soft': '#442B00',
+        'light-background': '#F7F8F5',
+        'light-on-background': '#172B26',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172B26',
+        'light-surface-warm': '#F4EFE6',
+        'light-on-surface-warm': '#172B26',
+        'light-surface-container': '#ECF2EE',
+        'light-on-surface-container': '#172B26',
+        'light-secondary-text': '#66736B',
+        'light-outline': '#DEE4E0',
+        'light-outline-strong': '#C2C8C5',
+        'dark-primary': '#DCE9DF',
+        'dark-on-primary': '#101A16',
+        'dark-primary-hover': '#B5CBC4',
+        'dark-sage': '#294236',
+        'dark-on-sage': '#F0F4F0',
+        'dark-accent': '#294236',
+        'dark-on-accent': '#F0F4F0',
+        'dark-accent-soft': '#442B00',
+        'dark-on-accent-soft': '#FFDDB1',
+        'dark-background': '#101A16',
+        'dark-on-background': '#F0F4F0',
+        'dark-surface': '#1B2922',
+        'dark-on-surface': '#F0F4F0',
+        'dark-surface-warm': '#262B25',
+        'dark-on-surface-warm': '#F0F4F0',
+        'dark-surface-container': '#20342B',
+        'dark-on-surface-container': '#F0F4F0',
+        'dark-secondary-text': '#AAB8AF',
+        'dark-outline': '#2C3E35',
+        'dark-outline-strong': '#3E5248',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-sage selection:text-light-on-sage">
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col relative pb-gutter-xl">
+
+    <!-- Compact Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background px-page-margin py-gutter-md border-b border-light-outline/60 dark:border-dark-outline/60">
+      <div class="flex items-center gap-gutter-md">
+        <!-- Back / Close Navigation -->
+        <!-- COMPONENT: button-icon -->
+        <a href="../notes/Notes.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close and return to Notes Library" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+        </a>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Upload Notes</h1>
+          <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">Share useful study materials with your class</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Form -->
+    <main class="flex-1 px-page-margin pt-gutter-lg">
+      <form id="upload-notes-form" novalidate class="flex flex-col gap-gutter-xl">
+
+        <!-- 1. Document Upload -->
+        <section aria-label="Document upload" class="flex flex-col gap-gutter-sm">
+          <div class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+
+            <!-- Prominent Upload Dropzone -->
+            <div class="rounded-lg border border-dashed border-light-outline-strong dark:border-dark-outline-strong bg-light-sage/40 dark:bg-dark-sage/40 p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+              <span class="w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary border border-light-outline dark:border-dark-outline flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+              </span>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Upload your document</h2>
+                <p class="font-body text-body-sm text-light-on-sage dark:text-dark-on-sage" data-design-text-token="body-sm">PDF or document files</p>
+              </div>
+
+              <!-- Secondary Button: Choose File -->
+              <!-- COMPONENT: button-secondary -->
+              <button type="button" id="choose-file-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Choose File</span>
+              </button>
+            </div>
+
+            <!-- Upload Progress State -->
+            <div id="upload-progress-card" hidden class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container" data-design-text-token="label-md">Uploading CN_Unit_01_Notes.pdf...</span>
+                <span id="upload-percent" class="font-mono text-mono-sm text-light-on-surface-container dark:text-dark-on-surface-container tabular-nums" data-design-text-token="mono-sm">65%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-outline dark:bg-dark-outline overflow-hidden">
+                <div id="upload-bar" class="h-full w-2/3 rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-state-change"></div>
+              </div>
+            </div>
+
+            <!-- Selected File State -->
+            <div id="selected-file-card" class="rounded-lg bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 shrink-0 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-error flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+                </span>
+                <div class="flex flex-col min-w-0 gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface-warm dark:text-dark-on-surface-warm break-words" data-design-text-token="title-sm">CN_Unit_01_Notes.pdf</span>
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="font-mono text-mono-sm text-light-on-surface-warm dark:text-dark-on-surface-warm tabular-nums" data-design-text-token="mono-sm">PDF · 3.8 MB</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility</span>
+                      <span>Ready</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" id="remove-file-btn" aria-label="Remove selected file" class="w-9 h-9 shrink-0 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:bg-error-soft hover:text-on-error-soft transition-colors duration-state-change flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <p id="file-error" hidden class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">error_outline</span>
+              <span>Choose a PDF or document file to upload.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. Note Details -->
+        <section aria-labelledby="note-details-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="note-details-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Note Details</h2>
+
+          <div class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <!-- Title -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="note-title" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                <span>Title</span>
+                <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input id="note-title" name="title" type="text" required placeholder="e.g. Computer Networks - Unit 1 Notes" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-secondary-text dark:placeholder:text-dark-secondary-text font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <p id="title-error" hidden class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">error_outline</span>
+                <span>Enter a title for these notes.</span>
+              </p>
+            </div>
+
+            <!-- Subject -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="note-subject" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                <span>Subject</span>
+                <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <select id="note-subject" name="subject" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <option value>Select a subject</option>
+                <option value="Computer Networks">Computer Networks</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="Database Management Systems">Database Management Systems</option>
+                <option value="Software Engineering">Software Engineering</option>
+              </select>
+              <p id="subject-error" hidden class="font-body text-body-sm text-error flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">error_outline</span>
+                <span>Select a subject for these notes.</span>
+              </p>
+            </div>
+
+            <!-- Description (Optional) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="note-description" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Description (Optional)</label>
+              <textarea id="note-description" name="description" rows="3" placeholder="Add a short description of these notes" class="w-full min-h-[96px] px-gutter-md py-gutter-sm rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-secondary-text dark:placeholder:text-dark-secondary-text font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary resize-y"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Upload Information -->
+        <section aria-label="Upload information">
+          <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline px-gutter-lg py-gutter-md flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-container dark:text-dark-on-surface-container shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-light-on-surface-container dark:text-dark-on-surface-container text-pretty" data-design-text-token="body-sm">
+                Your notes will be available in the Notes Library.
+              </p>
+              <p class="font-body text-body-sm text-light-on-surface-container dark:text-dark-on-surface-container text-pretty" data-design-text-token="body-sm">
+                All classmates in 2nd Year CSE can access this document.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Publish Action -->
+        <section aria-label="Upload notes action" class="flex flex-col gap-gutter-sm pt-gutter-xs pb-gutter-lg">
+          <!-- COMPONENT: button-primary -->
+          <button id="upload-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Notes</span>
+          </button>
+
+          <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text text-center text-pretty" data-design-text-token="body-sm">
+            You can access your uploaded notes from your profile or Notes Library.
+          </p>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Successful Upload Confirmation Dialog -->
+    <div id="upload-success-backdrop" hidden class="fixed inset-0 z-50 max-w-[430px] mx-auto bg-light-primary/40 dark:bg-dark-background/70 flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="upload-success-title" class="w-full rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-xl shadow-md flex flex-col items-center text-center gap-gutter-md">
+        <span class="w-12 h-12 rounded-full bg-light-sage dark:bg-dark-sage text-success dark:text-dark-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="upload-success-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Notes uploaded</h2>
+          <p id="upload-success-summary" class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+            Your study notes are now available in the Notes Library for your 2nd Year CSE class.
+          </p>
+        </div>
+        <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="upload-done-btn" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container font-label text-label-md">
+            <span data-design-text-token="label-md">Done</span>
+          </button>
+          <a href="../notes/Notes.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md flex items-center justify-center">
+            <span data-design-text-token="label-md">Open Library</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('upload-notes-form');
+      const chooseFileBtn = document.getElementById('choose-file-btn');
+      const removeFileBtn = document.getElementById('remove-file-btn');
+      const selectedFileCard = document.getElementById('selected-file-card');
+      const progressCard = document.getElementById('upload-progress-card');
+      const uploadBar = document.getElementById('upload-bar');
+      const uploadPercent = document.getElementById('upload-percent');
+      const fileError = document.getElementById('file-error');
+
+      const titleInput = document.getElementById('note-title');
+      const subjectSelect = document.getElementById('note-subject');
+      const titleError = document.getElementById('title-error');
+      const subjectError = document.getElementById('subject-error');
+
+      let hasFile = true;
+
+      // Remove file
+      if (removeFileBtn && selectedFileCard) {
+        removeFileBtn.addEventListener('click', function () {
+          hasFile = false;
+          selectedFileCard.setAttribute('hidden', '');
+        });
+      }
+
+      // Choose file + simulated upload progress
+      if (chooseFileBtn && progressCard && selectedFileCard) {
+        chooseFileBtn.addEventListener('click', function () {
+          if (fileError) fileError.setAttribute('hidden', '');
+          selectedFileCard.setAttribute('hidden', '');
+          progressCard.removeAttribute('hidden');
+          if (uploadBar) uploadBar.style.width = '30%';
+          if (uploadPercent) uploadPercent.textContent = '30%';
+
+          setTimeout(function () {
+            if (uploadBar) uploadBar.style.width = '75%';
+            if (uploadPercent) uploadPercent.textContent = '75%';
+          }, 220);
+
+          setTimeout(function () {
+            if (uploadBar) uploadBar.style.width = '100%';
+            if (uploadPercent) uploadPercent.textContent = '100%';
+            progressCard.setAttribute('hidden', '');
+            selectedFileCard.removeAttribute('hidden');
+            hasFile = true;
+          }, 480);
+        });
+      }
+
+      // Live error clearing
+      if (titleInput && titleError) {
+        titleInput.addEventListener('input', function () {
+          if (titleInput.value.trim()) titleError.setAttribute('hidden', '');
+        });
+      }
+      if (subjectSelect && subjectError) {
+        subjectSelect.addEventListener('change', function () {
+          if (subjectSelect.value) subjectError.setAttribute('hidden', '');
+        });
+      }
+
+      // Form validation & confirmation
+      const successBackdrop = document.getElementById('upload-success-backdrop');
+      const successSummary = document.getElementById('upload-success-summary');
+      const doneBtn = document.getElementById('upload-done-btn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let valid = true;
+
+          if (!hasFile) {
+            if (fileError) fileError.removeAttribute('hidden');
+            valid = false;
+          } else if (fileError) {
+            fileError.setAttribute('hidden', '');
+          }
+
+          if (!titleInput.value.trim()) {
+            titleError.removeAttribute('hidden');
+            valid = false;
+          } else {
+            titleError.setAttribute('hidden', '');
+          }
+
+          if (!subjectSelect.value) {
+            subjectError.removeAttribute('hidden');
+            valid = false;
+          } else {
+            subjectError.setAttribute('hidden', '');
+          }
+
+          if (!valid) {
+            const firstErr = form.querySelector('p:not([hidden])');
+            if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          if (successSummary) {
+            successSummary.textContent = '"' + titleInput.value.trim() + '" for ' + subjectSelect.value + ' is now available in the Notes Library for your 2nd Year CSE class.';
+          }
+          if (successBackdrop) successBackdrop.removeAttribute('hidden');
+        });
+      }
+
+      if (doneBtn && successBackdrop) {
+        doneBtn.addEventListener('click', function () {
+          successBackdrop.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

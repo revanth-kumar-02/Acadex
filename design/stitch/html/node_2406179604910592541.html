@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c140d2ba84d24431===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-highlight': '#E9B66B',
+        'on-amber-highlight': '#172B26',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'success': '#205E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#172B26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#20342F',
+        'light-sage': '#DCE9DF',
+        'light-on-sage': '#172B26',
+        'light-accent': '#E9B66B',
+        'light-on-accent': '#172B26',
+        'light-accent-soft': '#FFEEDB',
+        'light-on-accent-soft': '#442B00',
+        'light-background': '#F7F8F5',
+        'light-on-background': '#172B26',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172B26',
+        'light-surface-warm': '#F4EFE6',
+        'light-on-surface-warm': '#172B26',
+        'light-surface-container': '#ECF2EE',
+        'light-on-surface-container': '#172B26',
+        'light-secondary-text': '#66736B',
+        'light-outline': '#DEE4E0',
+        'light-outline-strong': '#C2C8C5',
+        'dark-primary': '#DCE9DF',
+        'dark-on-primary': '#101A16',
+        'dark-primary-hover': '#B5CBC4',
+        'dark-sage': '#294236',
+        'dark-on-sage': '#F0F4F0',
+        'dark-accent': '#294236',
+        'dark-on-accent': '#F0F4F0',
+        'dark-accent-soft': '#442B00',
+        'dark-on-accent-soft': '#FFDDB1',
+        'dark-background': '#101A16',
+        'dark-on-background': '#F0F4F0',
+        'dark-surface': '#1B2922',
+        'dark-on-surface': '#F0F4F0',
+        'dark-surface-warm': '#262B25',
+        'dark-on-surface-warm': '#F0F4F0',
+        'dark-surface-container': '#20342B',
+        'dark-on-surface-container': '#F0F4F0',
+        'dark-secondary-text': '#AAB8AF',
+        'dark-outline': '#2C3E35',
+        'dark-outline-strong': '#3E5248',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-sage selection:text-light-on-sage">
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col relative pb-24">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background px-page-margin pt-gutter-lg pb-gutter-md border-b border-light-outline/60 dark:border-dark-outline/60">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="2.5" stroke="currentColor" stroke-width="2"></rect>
+              <rect x="13" y="4" width="8" height="16" rx="2.5" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M9 12H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg leading-tight text-light-on-background dark:text-dark-on-background tracking-tight" data-design-text-token="title-lg">Class</span>
+            <span class="font-body text-body-sm leading-tight text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-sm">Your class, connected.</span>
+          </div>
+        </div>
+
+        <!-- Header Actions: Create & Notifications -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-create-sheet" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Create</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications, 3 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-accent dark:bg-amber-highlight ring-2 ring-light-surface dark:ring-dark-surface"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Greeting & Student Context -->
+      <div class="mt-gutter-lg flex items-baseline justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background text-balance" data-design-text-token="headline-md">Good morning!</h1>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container font-label text-label-sm" data-design-text-token="label-sm">2nd Year CSE</span>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Overview Section -->
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading" class="sr-only">Academic Overview</h2>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Pending Assignments (Sage) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#assignments" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-light-sage dark:bg-dark-sage border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <span class="w-8 h-8 rounded-md bg-light-surface/70 dark:bg-dark-surface/60 flex items-center justify-center text-light-on-sage dark:text-dark-on-sage">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-sage dark:text-dark-secondary-text" data-design-text-token="label-sm">Due soon</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-md text-light-on-sage dark:text-dark-on-sage tabular-nums" data-design-text-token="display-md">04</span>
+              <p class="font-label text-label-md text-light-on-sage dark:text-dark-on-sage" data-design-text-token="label-md">Pending assignments</p>
+            </div>
+          </a>
+
+          <!-- New Notes (Warm Neutral) -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <a href="#notes" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <span class="w-8 h-8 rounded-md bg-light-surface/80 dark:bg-dark-surface/60 flex items-center justify-center text-light-on-surface-warm dark:text-dark-on-surface-warm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-warm dark:text-dark-secondary-text" data-design-text-token="label-sm">Today</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-md text-light-on-surface-warm dark:text-dark-on-surface-warm tabular-nums" data-design-text-token="display-md">02</span>
+              <p class="font-label text-label-md text-light-on-surface-warm dark:text-dark-on-surface-warm" data-design-text-token="label-md">New notes</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Department Updates -->
+      <section aria-labelledby="department-updates-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="department-updates-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Class updates</h2>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Pinned</span>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-primary dark:bg-dark-surface border border-light-primary dark:border-dark-outline p-gutter-xl text-light-on-primary dark:text-dark-on-surface flex flex-col gap-gutter-md shadow-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-accent dark:bg-amber-highlight text-light-on-accent dark:text-on-amber-highlight">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">campaign</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Announcement</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-sage dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">10:30 AM</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-on-primary dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Tomorrow&#39;s training session</h3>
+            <p class="font-body text-body-md text-light-sage dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+              The placement training session will take place in Seminar Hall 2.
+            </p>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-md border-t border-light-primary-hover dark:border-dark-outline">
+            <div class="flex items-center gap-gutter-xs text-light-sage dark:text-dark-secondary-text">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+              <span class="font-label text-label-md text-light-on-primary dark:text-dark-on-surface" data-design-text-token="label-md">Faculty Coordinator</span>
+            </div>
+            <span class="font-label text-label-sm text-light-accent dark:text-amber-highlight" data-design-text-token="label-sm">Placement Cell</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Upcoming Assignments -->
+      <section aria-labelledby="assignments-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="assignments-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Upcoming assignments</h2>
+          <a href="#assignments" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">View all</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Assignment 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Computer Networks</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                4 days remaining
+              </span>
+            </header>
+
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Network Security Assignment</h3>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-secondary-text dark:text-dark-secondary-text">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+                <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Deadline: 27 June</span>
+              </div>
+              <span class="material-symbols-outlined text-body-lg text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </article>
+
+          <!-- Assignment 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Operating Systems</span>
+              </span>
+              <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="label-sm">
+                6 days remaining
+              </span>
+            </header>
+
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">CPU Scheduling Lab Report</h3>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-secondary-text dark:text-dark-secondary-text">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+                <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Deadline: 29 June</span>
+              </div>
+              <span class="material-symbols-outlined text-body-lg text-light-secondary-text dark:text-dark-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recently Uploaded Notes -->
+      <section aria-labelledby="notes-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="notes-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Recently uploaded notes</h2>
+          <a href="#notes" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">Browse PDFs</a>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg shadow-sm flex items-center gap-gutter-md">
+          <div class="w-11 h-11 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">picture_as_pdf</span>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Unit 3 — Computer Networks</h3>
+            <div class="flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs text-light-secondary-text dark:text-dark-secondary-text">
+              <span class="font-label text-label-sm text-light-on-surface-warm dark:text-dark-on-surface-warm" data-design-text-token="label-sm">Computer Networks</span>
+              <span aria-hidden="true" class="text-body-sm">·</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">PDF · Uploaded by student</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">23 June · 2.4 MB</span>
+          </div>
+
+          <button type="button" aria-label="Open Unit 3 Computer Networks PDF" class="w-9 h-9 shrink-0 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center hover:bg-light-sage dark:hover:bg-dark-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Academic Feed -->
+      <section aria-labelledby="feed-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="feed-heading" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Academic feed</h2>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Chronological</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Feed Entry 1: Announcement -->
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-9 h-9 shrink-0 rounded-md bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-accent-soft dark:text-dark-on-accent-soft" data-design-text-token="label-sm">Announcement</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">10:30 AM</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Tomorrow&#39;s training session</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-sm">Seminar Hall 2 · Posted by Faculty Coordinator</p>
+            </div>
+          </article>
+
+          <!-- Feed Entry 2: Note -->
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-9 h-9 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-warm dark:text-dark-on-surface-warm" data-design-text-token="label-sm">Note · Computer Networks</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">9:15 AM</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Unit 3 — Computer Networks</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-sm">PDF · Uploaded by student</p>
+            </div>
+          </article>
+
+          <!-- Feed Entry 3: Assignment -->
+          <article class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-9 h-9 shrink-0 rounded-md bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-sage dark:text-dark-on-sage" data-design-text-token="label-sm">Assignment · Computer Networks</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">Yesterday</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Network Security Assignment</h3>
+              <p class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="body-sm">Due 27 June · 4 days remaining</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Material 3 · 5 Destinations) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-[430px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="w-12 h-7 rounded-full bg-light-sage dark:bg-dark-sage text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#assignments" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Assignments</span>
+          </a>
+        </li>
+        <li>
+          <a href="#notes" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">description</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#notifications" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center relative">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Create Action Bottom Sheet -->
+    <div id="create-sheet-backdrop" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-light-primary/40 dark:bg-dark-background/70 flex items-end">
+      <div role="dialog" aria-modal="true" aria-labelledby="create-sheet-title" class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="create-sheet-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Share with your class</h2>
+          <button id="close-create-sheet" type="button" aria-label="Close create menu" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full rounded-lg bg-light-sage dark:bg-dark-sage p-gutter-lg flex items-center gap-gutter-md text-left">
+            <span class="w-10 h-10 rounded-md bg-light-surface dark:bg-dark-surface flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment_add</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-sage dark:text-dark-on-sage" data-design-text-token="title-md">Create assignment</span>
+              <span class="font-body text-body-sm text-light-on-sage dark:text-dark-secondary-text" data-design-text-token="body-sm">Add subject, deadline, and brief</span>
+            </div>
+          </button>
+
+          <button type="button" class="w-full rounded-lg bg-light-surface-warm dark:bg-dark-surface-warm p-gutter-lg flex items-center gap-gutter-md text-left">
+            <span class="w-10 h-10 rounded-md bg-light-surface dark:bg-dark-surface flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">upload_file</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface-warm dark:text-dark-on-surface-warm" data-design-text-token="title-md">Upload notes</span>
+              <span class="font-body text-body-sm text-light-on-surface-warm dark:text-dark-secondary-text" data-design-text-token="body-sm">Share a lecture PDF with your class</span>
+            </div>
+          </button>
+
+          <button type="button" class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex items-center gap-gutter-md text-left">
+            <span class="w-10 h-10 rounded-md bg-light-surface dark:bg-dark-surface flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">campaign</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface-container dark:text-dark-on-surface-container" data-design-text-token="title-md">Post announcement</span>
+              <span class="font-body text-body-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-sm">Share training, event, or schedule updates</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-create-sheet');
+      const closeBtn = document.getElementById('close-create-sheet');
+      const backdrop = document.getElementById('create-sheet-backdrop');
+
+      if (openBtn && closeBtn && backdrop) {
+        openBtn.addEventListener('click', function () {
+          backdrop.removeAttribute('hidden');
+        });
+        closeBtn.addEventListener('click', function () {
+          backdrop.setAttribute('hidden', '');
+        });
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) {
+            backdrop.setAttribute('hidden', '');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

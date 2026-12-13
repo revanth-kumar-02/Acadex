@@ -1,5 +1,25 @@
-/// Application-wide constants for Acadex.
+/// Application-wide constants and route paths for Acadex.
 abstract final class AppConstants {
   static const String appName = 'Acadex';
+
+  // Authentication routes
+  static const String welcomeRoute = '/welcome';
+  static const String loginRoute = '/login';
+  static const String registerRoute = '/register';
+  static const String forgotPasswordRoute = '/forgot-password';
+
+  // Main shell tab routes
   static const String homeRoute = '/';
+  static const String assignmentsRoute = '/assignments';
+  static const String notesRoute = '/notes';
+  static const String notificationsRoute = '/notifications';
+  static const String profileRoute = '/profile';
+
+  // Detail & creation routes
+  static const String postAnnouncementRoute = '/post-announcement';
+  static const String assignmentDetailsRoute = '/assignments/details';
+  static const String createAssignmentRoute = '/assignments/create';
+  static const String noteDetailsRoute = '/notes/details';
+  static const String uploadNotesRoute = '/notes/upload';
+  static const String settingsRoute = '/settings';
 }

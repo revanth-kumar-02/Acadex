@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c140d2ba84d24431===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-highlight': '#E9B66B',
+        'on-amber-highlight': '#172B26',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'success': '#205E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#172B26',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#20342F',
+        'light-sage': '#DCE9DF',
+        'light-on-sage': '#172B26',
+        'light-accent': '#E9B66B',
+        'light-on-accent': '#172B26',
+        'light-accent-soft': '#FFEEDB',
+        'light-on-accent-soft': '#442B00',
+        'light-background': '#F7F8F5',
+        'light-on-background': '#172B26',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172B26',
+        'light-surface-warm': '#F4EFE6',
+        'light-on-surface-warm': '#172B26',
+        'light-surface-container': '#ECF2EE',
+        'light-on-surface-container': '#172B26',
+        'light-secondary-text': '#66736B',
+        'light-outline': '#DEE4E0',
+        'light-outline-strong': '#C2C8C5',
+        'dark-primary': '#DCE9DF',
+        'dark-on-primary': '#101A16',
+        'dark-primary-hover': '#B5CBC4',
+        'dark-sage': '#294236',
+        'dark-on-sage': '#F0F4F0',
+        'dark-accent': '#294236',
+        'dark-on-accent': '#F0F4F0',
+        'dark-accent-soft': '#442B00',
+        'dark-on-accent-soft': '#FFDDB1',
+        'dark-background': '#101A16',
+        'dark-on-background': '#F0F4F0',
+        'dark-surface': '#1B2922',
+        'dark-on-surface': '#F0F4F0',
+        'dark-surface-warm': '#262B25',
+        'dark-on-surface-warm': '#F0F4F0',
+        'dark-surface-container': '#20342B',
+        'dark-on-surface-container': '#F0F4F0',
+        'dark-secondary-text': '#AAB8AF',
+        'dark-outline': '#2C3E35',
+        'dark-outline-strong': '#3E5248',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-sage selection:text-light-on-sage">
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-light-background dark:bg-dark-background flex flex-col relative pb-24">
+
+    <!-- Top App Header (Matches Class Shell) -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background px-page-margin pt-gutter-lg pb-gutter-md border-b border-light-outline/60 dark:border-dark-outline/60">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="2.5" stroke="currentColor" stroke-width="2"></rect>
+              <rect x="13" y="4" width="8" height="16" rx="2.5" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M9 12H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight" data-design-text-token="title-lg">Class</span>
+        </div>
+
+        <!-- Mark All as Read Action -->
+        <!-- COMPONENT: button-secondary -->
+        <button id="mark-all-read-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">done_all</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Mark all read</span>
+        </button>
+      </div>
+
+      <!-- Page Title, Unread Count & Subtitle -->
+      <div class="mt-gutter-lg flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Notifications</h1>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="unread-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-accent dark:bg-amber-highlight text-light-on-accent dark:text-on-amber-highlight tabular-nums">
+              <span id="unread-count-text" class="font-label text-label-sm" data-design-text-token="label-sm">02 unread</span>
+            </span>
+          </div>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">2nd Year CSE</span>
+        </div>
+        <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-md">Stay updated with your class</p>
+      </div>
+
+      <!-- Filter Tabs: All / Unread -->
+      <div role="tablist" aria-label="Notification filter" class="mt-gutter-md flex items-center gap-gutter-sm">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="notif-tab px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="unread" class="notif-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Unread</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Group: Today -->
+      <section class="notif-group flex flex-col gap-gutter-md" aria-labelledby="group-today">
+        <div class="flex items-center justify-between">
+          <h2 id="group-today" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Today</h2>
+          <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Recent</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Assignment Notification (Unread) -->
+          <a href="../assignment-details/AssignmentDetails.html" data-unread="true" class="notif-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-sage dark:text-dark-secondary-text" data-design-text-token="label-sm">Assignment</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">10:30 AM</span>
+                  <span class="unread-dot w-2 h-2 rounded-full bg-light-accent dark:bg-amber-highlight" aria-label="Unread"></span>
+                </div>
+              </div>
+              <h3 class="notif-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">New assignment posted</h3>
+              <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+                Revanth shared a Network Security Assignment with the class.
+              </p>
+            </div>
+          </a>
+
+          <!-- Notes Notification (Unread) -->
+          <a href="../note-details/NoteDetails.html" data-unread="true" class="notif-card rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-gutter-lg shadow-sm flex items-start gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-warm dark:text-dark-secondary-text" data-design-text-token="label-sm">Notes</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">9:15 AM</span>
+                  <span class="unread-dot w-2 h-2 rounded-full bg-light-accent dark:bg-amber-highlight" aria-label="Unread"></span>
+                </div>
+              </div>
+              <h3 class="notif-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">New study material uploaded</h3>
+              <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+                Unit 3 — Computer Networks notes are now available.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group: Yesterday -->
+      <section class="notif-group flex flex-col gap-gutter-md" aria-labelledby="group-yesterday">
+        <div class="flex items-center justify-between">
+          <h2 id="group-yesterday" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Yesterday</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Announcement Notification (Read) -->
+          <button type="button" id="open-announcement-btn" data-unread="false" class="notif-card w-full text-left rounded-lg bg-light-surface/75 dark:bg-dark-surface/75 border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-accent-soft dark:text-dark-on-accent-soft" data-design-text-token="label-sm">Announcement</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="mono-sm">Yesterday</span>
+              </div>
+              <h3 class="notif-title font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Class announcement</h3>
+              <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+                Placement training will take place in Seminar Hall 2 tomorrow.
+              </p>
+            </div>
+          </button>
+
+          <!-- Additional Assignment Notification (Read) -->
+          <a href="../assignment-details/AssignmentDetails.html" data-unread="false" class="notif-card rounded-lg bg-light-surface/75 dark:bg-dark-surface/75 border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Assignment</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="mono-sm">Yesterday</span>
+              </div>
+              <h3 class="notif-title font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">New assignment posted</h3>
+              <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+                CPU Scheduling Lab Report has been shared with the class.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group: Earlier -->
+      <section class="notif-group flex flex-col gap-gutter-md" aria-labelledby="group-earlier">
+        <div class="flex items-center justify-between">
+          <h2 id="group-earlier" class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">Earlier</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Earlier Notes Notification (Read) -->
+          <a href="../note-details/NoteDetails.html" data-unread="false" class="notif-card rounded-lg bg-light-surface/75 dark:bg-dark-surface/75 border border-light-outline dark:border-dark-outline p-gutter-lg flex items-start gap-gutter-md hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change">
+            <div class="w-10 h-10 shrink-0 rounded-md bg-light-surface-warm dark:bg-dark-surface-warm text-light-on-surface-warm dark:text-dark-on-surface-warm border border-light-outline dark:border-dark-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="label-sm">Notes</span>
+                <span class="font-mono text-mono-sm text-light-secondary-text dark:text-dark-secondary-text tabular-nums" data-design-text-token="mono-sm">21 June</span>
+              </div>
+              <h3 class="notif-title font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">New study material uploaded</h3>
+              <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text text-pretty" data-design-text-token="body-md">
+                DBMS — Normalization Notes uploaded for the class.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Empty State (Shown when Unread filter has no unread notifications) -->
+      <div id="empty-state" hidden class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_off</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">You&#39;re all caught up</h3>
+          <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text max-w-prose" data-design-text-token="body-md">
+            There are no unread notifications right now.
+          </p>
+        </div>
+        <button id="show-all-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-sage dark:bg-dark-sage text-light-on-sage dark:text-dark-on-sage font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">View all notifications</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Material 3 · 5 Destinations · Notifications Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-[430px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments/Assignments.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Assignments</span>
+          </a>
+        </li>
+        <li>
+          <a href="../notes/Notes.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">description</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#notifications" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="w-12 h-7 rounded-full bg-light-sage dark:bg-dark-sage text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+            </span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-secondary-text dark:text-dark-secondary-text hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="w-12 h-7 rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Announcement Details Bottom Sheet -->
+    <div id="announcement-sheet-backdrop" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-light-primary/40 dark:bg-dark-background/70 flex items-end">
+      <div role="dialog" aria-modal="true" aria-labelledby="announcement-sheet-title" class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm" data-design-text-token="label-sm">
+            Announcement
+          </span>
+          <button id="close-announcement-sheet" type="button" aria-label="Close announcement details" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="announcement-sheet-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Tomorrow&#39;s training session</h2>
+          <p class="font-body text-body-md text-light-secondary-text dark:text-dark-secondary-text" data-design-text-token="body-md">
+            The placement training session will take place in Seminar Hall 2 tomorrow. Please bring your laptops and resume copies.
+          </p>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline dark:border-dark-outline flex items-center justify-between text-light-secondary-text dark:text-dark-secondary-text">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Faculty Coordinator</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Yesterday · 10:30 AM</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let activeFilter = 'all';
+      const tabs = document.querySelectorAll('.notif-tab');
+      const cards = document.querySelectorAll('.notif-card');
+      const groups = document.querySelectorAll('.notif-group');
+      const emptyState = document.getElementById('empty-state');
+      const showAllBtn = document.getElementById('show-all-btn');
+      const markAllBtn = document.getElementById('mark-all-read-btn');
+      const unreadText = document.getElementById('unread-count-text');
+      const unreadBadge = document.getElementById('unread-count-badge');
+
+      function updateView() {
+        let unreadCount = 0;
+        let visibleTotal = 0;
+
+        cards.forEach(function (card) {
+          const isUnread = card.getAttribute('data-unread') === 'true';
+          if (isUnread) unreadCount += 1;
+
+          if (activeFilter === 'all' || isUnread) {
+            card.removeAttribute('hidden');
+            visibleTotal += 1;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        groups.forEach(function (group) {
+          const visibleInGroup = group.querySelectorAll('.notif-card:not([hidden])').length;
+          if (visibleInGroup === 0) {
+            group.setAttribute('hidden', '');
+          } else {
+            group.removeAttribute('hidden');
+          }
+        });
+
+        if (unreadText && unreadBadge) {
+          unreadText.textContent = (unreadCount < 10 ? '0' : '') + unreadCount + ' unread';
+          if (unreadCount === 0) {
+            unreadBadge.className = 'inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-secondary-text dark:text-dark-secondary-text tabular-nums';
+          }
+        }
+
+        if (emptyState) {
+          if (visibleTotal === 0) {
+            emptyState.removeAttribute('hidden');
+          } else {
+            emptyState.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            t.className = isActive
+              ? 'notif-tab px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'notif-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface text-light-secondary-text dark:text-dark-secondary-text border border-light-outline dark:border-dark-outline hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          updateView();
+        });
+      });
+
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', function () {
+          cards.forEach(function (card) {
+            card.setAttribute('data-unread', 'false');
+            const dot = card.querySelector('.unread-dot');
+            if (dot) dot.setAttribute('hidden', '');
+            card.classList.remove('border-light-outline-strong', 'dark:border-dark-outline-strong');
+            card.classList.add('border-light-outline', 'dark:border-dark-outline');
+          });
+          updateView();
+        });
+      }
+
+      if (showAllBtn) {
+        showAllBtn.addEventListener('click', function () {
+          tabs[0].click();
+        });
+      }
+
+      // Announcement details bottom sheet
+      const openAnnBtn = document.getElementById('open-announcement-btn');
+      const closeAnnBtn = document.getElementById('close-announcement-sheet');
+      const annBackdrop = document.getElementById('announcement-sheet-backdrop');
+
+      if (openAnnBtn && closeAnnBtn && annBackdrop) {
+        openAnnBtn.addEventListener('click', function () {
+          annBackdrop.removeAttribute('hidden');
+        });
+        closeAnnBtn.addEventListener('click', function () {
+          annBackdrop.setAttribute('hidden', '');
+        });
+        annBackdrop.addEventListener('click', function (e) {
+          if (e.target === annBackdrop) annBackdrop.setAttribute('hidden', '');
+        });
+      }
+
+      updateView();
+    })();
+  </script>
+
+
+</body></html>
