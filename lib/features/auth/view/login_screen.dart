@@ -1,21 +1,25 @@
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _rememberMe = true;
+  String? _validationError;
 
   @override
   void dispose() {
@@ -24,8 +28,37 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  Future<void> _submit() async {
+    final emailErr = Validators.email(_emailController.text);
+    final passErr = Validators.requiredField(
+      _passwordController.text,
+      'Password',
+    );
+    if (emailErr != null || passErr != null) {
+      setState(() => _validationError = emailErr ?? passErr);
+      return;
+    }
+    setState(() => _validationError = null);
+
+    final ok = await ref
+        .read(authViewModelProvider.notifier)
+        .signIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
+    if (ok && mounted) {
+      context.go(AppConstants.homeRoute);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authViewModelProvider);
+    final isLoading = authState.isLoading;
+    final errorMessage =
+        _validationError ??
+        (authState.hasError ? authState.error.toString() : null);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -105,6 +138,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: AppTheme.textSecondary,
                     ),
                   ),
+                  if (errorMessage != null) ...[
+                    const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFCEAEA),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        errorMessage,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF991B1B),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   ClassLabeledField(
                     label: 'Email Address',
@@ -176,8 +227,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
-                    onPressed: () => context.go(AppConstants.homeRoute),
-                    child: const Text('Log In'),
+                    onPressed: isLoading ? null : _submit,
+                    child: isLoading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text('Log In'),
                   ),
                   const SizedBox(height: 28),
                   Row(

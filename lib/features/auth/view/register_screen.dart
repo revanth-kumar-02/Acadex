@@ -1,17 +1,20 @@
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class RegisterScreen extends StatefulWidget {
+class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  ConsumerState<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _rollController = TextEditingController();
@@ -20,6 +23,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   bool _agreedToTerms = false;
+  String? _validationError;
 
   @override
   void dispose() {
@@ -31,8 +35,52 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  Future<void> _submit() async {
+    final nameErr = Validators.requiredField(_nameController.text, 'Full name');
+    final emailErr = Validators.email(_emailController.text);
+    final rollErr = Validators.requiredField(
+      _rollController.text,
+      'Roll number',
+    );
+    final passErr = Validators.password(_passwordController.text);
+    final confirmErr = Validators.confirmPassword(
+      _confirmController.text,
+      _passwordController.text,
+    );
+    final termsErr = _agreedToTerms
+        ? null
+        : 'Please accept the Terms of Service.';
+
+    final err =
+        nameErr ?? emailErr ?? rollErr ?? passErr ?? confirmErr ?? termsErr;
+    if (err != null) {
+      setState(() => _validationError = err);
+      return;
+    }
+    setState(() => _validationError = null);
+
+    final ok = await ref
+        .read(authViewModelProvider.notifier)
+        .register(
+          fullName: _nameController.text,
+          email: _emailController.text,
+          rollNumber: _rollController.text,
+          password: _passwordController.text,
+        );
+    if (ok && mounted) {
+      context.go(AppConstants.homeRoute);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authViewModelProvider);
+    final isLoading = authState.isLoading;
+    final errorMessage =
+        _validationError ??
+        (authState.hasError ? authState.error.toString() : null);
+    final passLen = _passwordController.text.length;
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -67,6 +115,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 'Create your account to get started.',
                 style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
               ),
+              if (errorMessage != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFCEAEA),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    errorMessage,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF991B1B),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               ClassLabeledField(
                 label: 'Full Name',
@@ -113,7 +179,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AppTheme.border,
+                        color: passLen >= 3
+                            ? AppTheme.forestDark
+                            : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -123,7 +191,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AppTheme.border,
+                        color: passLen >= 6
+                            ? AppTheme.forestDark
+                            : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -133,7 +203,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AppTheme.border,
+                        color: passLen >= 8
+                            ? AppTheme.forestDark
+                            : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -203,8 +275,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () => context.go(AppConstants.homeRoute),
-                child: const Text('Create Account'),
+                onPressed: isLoading ? null : _submit,
+                child: isLoading
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text('Create Account'),
               ),
               const SizedBox(height: 20),
               Row(

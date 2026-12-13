@@ -33,10 +33,7 @@ class StudentProfile {
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
-  StudentProfile copyWith({
-    String? fullName,
-    String? avatarUrl,
-  }) {
+  StudentProfile copyWith({String? fullName, String? avatarUrl}) {
     return StudentProfile(
       id: id,
       classId: classId,

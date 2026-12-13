@@ -1,26 +1,30 @@
+import 'dart:typed_data';
+
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/home/viewmodel/home_view_model.dart';
+import 'package:acadex/features/notes/viewmodel/notes_view_model.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class UploadNotesScreen extends StatefulWidget {
+class UploadNotesScreen extends ConsumerStatefulWidget {
   const UploadNotesScreen({super.key});
 
   @override
-  State<UploadNotesScreen> createState() => _UploadNotesScreenState();
+  ConsumerState<UploadNotesScreen> createState() => _UploadNotesScreenState();
 }
 
-class _UploadNotesScreenState extends State<UploadNotesScreen> {
+class _UploadNotesScreenState extends ConsumerState<UploadNotesScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   String? _selectedSubject;
-
-  static const _subjects = [
-    'Computer Networks',
-    'Operating Systems',
-    'Database Management Systems',
-    'Software Engineering',
-  ];
+  Uint8List? _fileBytes;
+  String? _fileName;
+  bool _isUploading = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -29,8 +33,74 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
     super.dispose();
   }
 
+  Future<void> _pickFile() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: Validators.allowedNoteExtensions.toList(),
+      withData: true,
+    );
+    if (result == null || result.files.isEmpty) return;
+    final file = result.files.first;
+    final bytes = file.bytes;
+    if (bytes == null) return;
+    final err = Validators.validateFile(
+      fileName: file.name,
+      sizeBytes: file.size,
+      allowedExtensions: Validators.allowedNoteExtensions,
+    );
+    if (err != null) {
+      setState(() => _error = err);
+      return;
+    }
+    setState(() {
+      _fileBytes = bytes;
+      _fileName = file.name;
+      _error = null;
+    });
+  }
+
+  Future<void> _submit() async {
+    final fileErr = _fileBytes == null || _fileName == null
+        ? 'Please choose a file.'
+        : null;
+    final titleErr = Validators.requiredField(_titleController.text, 'Title');
+    final subjErr = Validators.requiredField(_selectedSubject, 'Subject');
+    final err = fileErr ?? titleErr ?? subjErr;
+    if (err != null) {
+      setState(() => _error = err);
+      return;
+    }
+
+    setState(() {
+      _isUploading = true;
+      _error = null;
+    });
+
+    try {
+      await ref
+          .read(notesViewModelProvider.notifier)
+          .uploadNote(
+            title: _titleController.text,
+            subject: _selectedSubject!,
+            fileName: _fileName!,
+            fileBytes: _fileBytes!,
+            description: _descriptionController.text,
+          );
+      if (mounted) context.pop();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isUploading = false;
+          _error = e.toString();
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final subjects = ref.watch(classSubjectsProvider).value ?? const [];
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -80,6 +150,23 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                   ),
                 ],
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFCEAEA),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _error!,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF991B1B),
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(16),
@@ -106,9 +193,9 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        'Upload your document',
-                        style: TextStyle(
+                      Text(
+                        _fileName ?? 'Upload your document',
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.textPrimary,
@@ -116,7 +203,7 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'PDF or document files',
+                        'PDF, DOCX, or PPTX up to 10 MB',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppTheme.textSecondary,
@@ -124,9 +211,11 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton.icon(
-                        onPressed: () {},
+                        onPressed: _pickFile,
                         icon: const Icon(Icons.folder_outlined, size: 18),
-                        label: const Text('Choose File'),
+                        label: Text(
+                          _fileName == null ? 'Choose File' : 'Change File',
+                        ),
                       ),
                     ],
                   ),
@@ -169,8 +258,12 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                     const SizedBox(height: 8),
                     DropdownButtonFormField<String>(
                       initialValue: _selectedSubject,
-                      hint: const Text('Select a subject'),
-                      items: _subjects
+                      hint: Text(
+                        subjects.isEmpty
+                            ? 'No subjects configured yet'
+                            : 'Select a subject',
+                      ),
+                      items: subjects
                           .map(
                             (s) => DropdownMenuItem(value: s, child: Text(s)),
                           )
@@ -216,7 +309,7 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Your notes will be available in the Notes Library. All classmates in 2nd Year CSE can access this document.',
+                        'Your notes will be available in the Notes Library. All classmates can access this document.',
                         style: TextStyle(
                           fontSize: 12,
                           height: 1.4,
@@ -229,8 +322,17 @@ class _UploadNotesScreenState extends State<UploadNotesScreen> {
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
-                onPressed: () => context.pop(),
-                icon: const Icon(Icons.cloud_upload_outlined, size: 18),
+                onPressed: _isUploading ? null : _submit,
+                icon: _isUploading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.cloud_upload_outlined, size: 18),
                 label: const Text('Upload Notes'),
               ),
               const SizedBox(height: 10),

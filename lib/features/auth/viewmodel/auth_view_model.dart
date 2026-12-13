@@ -12,16 +12,12 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
     return ref.read(authRepositoryProvider).getCurrentProfile();
   }
 
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(
-      () => ref.read(authRepositoryProvider).signIn(
-            email: email,
-            password: password,
-          ),
+      () => ref
+          .read(authRepositoryProvider)
+          .signIn(email: email, password: password),
     );
     return !state.hasError && state.value != null;
   }
@@ -34,7 +30,9 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
   }) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(
-      () => ref.read(authRepositoryProvider).register(
+      () => ref
+          .read(authRepositoryProvider)
+          .register(
             fullName: fullName,
             email: email,
             rollNumber: rollNumber,
@@ -54,8 +52,9 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
   }
 
   Future<void> updateName(String fullName) async {
-    final updated =
-        await ref.read(authRepositoryProvider).updateProfileName(fullName);
+    final updated = await ref
+        .read(authRepositoryProvider)
+        .updateProfileName(fullName);
     state = AsyncData(updated);
   }
 
@@ -66,6 +65,4 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
 }
 
 final authViewModelProvider =
-    AsyncNotifierProvider<AuthViewModel, StudentProfile?>(
-  AuthViewModel.new,
-);
+    AsyncNotifierProvider<AuthViewModel, StudentProfile?>(AuthViewModel.new);

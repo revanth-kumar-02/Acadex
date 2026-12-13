@@ -1,18 +1,20 @@
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/theme/theme_provider.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
-  String _appearance = 'Light';
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _allNotifications = true;
   bool _assignmentUpdates = true;
   bool _newNotes = true;
@@ -20,6 +22,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = ref.watch(themeModeProvider);
+    final appearanceLabel = switch (themeMode) {
+      ThemeMode.light => 'Light',
+      ThemeMode.dark => 'Dark',
+      ThemeMode.system => 'System default',
+    };
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -68,7 +77,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ),
                   Text(
-                    _appearance,
+                    appearanceLabel,
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppTheme.textSecondary,
@@ -80,7 +89,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppTheme.surface,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppTheme.border),
                 ),
@@ -90,25 +99,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: Icons.wb_sunny_outlined,
                       title: 'Light',
                       subtitle: 'Crisp sage and paper surfaces',
-                      selected: _appearance == 'Light',
-                      onTap: () => setState(() => _appearance = 'Light'),
+                      selected: themeMode == ThemeMode.light,
+                      onTap: () => ref
+                          .read(themeModeProvider.notifier)
+                          .setThemeMode(ThemeMode.light),
                     ),
                     const SizedBox(height: 8),
                     _AppearanceOption(
                       icon: Icons.dark_mode_outlined,
                       title: 'Dark',
                       subtitle: 'Deep forest surfaces for low light',
-                      selected: _appearance == 'Dark',
-                      onTap: () => setState(() => _appearance = 'Dark'),
+                      selected: themeMode == ThemeMode.dark,
+                      onTap: () => ref
+                          .read(themeModeProvider.notifier)
+                          .setThemeMode(ThemeMode.dark),
                     ),
                     const SizedBox(height: 8),
                     _AppearanceOption(
                       icon: Icons.brightness_auto_outlined,
                       title: 'System default',
                       subtitle: 'Match your Android device setting',
-                      selected: _appearance == 'System default',
-                      onTap: () =>
-                          setState(() => _appearance = 'System default'),
+                      selected: themeMode == ThemeMode.system,
+                      onTap: () => ref
+                          .read(themeModeProvider.notifier)
+                          .setThemeMode(ThemeMode.system),
                     ),
                   ],
                 ),
@@ -137,7 +151,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 10),
               Container(
                 decoration: BoxDecoration(
-                  color: AppTheme.surface,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppTheme.border),
                 ),
@@ -227,14 +241,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              Container(
-                decoration: BoxDecoration(
-                  color: AppTheme.surface,
+              Material(
+                color: Theme.of(context).colorScheme.surface,
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppTheme.border),
+                  side: const BorderSide(color: AppTheme.border),
                 ),
+                clipBehavior: Clip.antiAlias,
                 child: ListTile(
-                  onTap: () => context.go(AppConstants.welcomeRoute),
+                  onTap: () async {
+                    await ref.read(authViewModelProvider.notifier).signOut();
+                    if (context.mounted) {
+                      context.go(AppConstants.welcomeRoute);
+                    }
+                  },
                   leading: const Icon(
                     Icons.logout_rounded,
                     color: Color(0xFFB91C1C),

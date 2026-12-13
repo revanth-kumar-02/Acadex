@@ -1,16 +1,21 @@
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/home/viewmodel/home_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class PostAnnouncementScreen extends StatefulWidget {
+class PostAnnouncementScreen extends ConsumerStatefulWidget {
   const PostAnnouncementScreen({super.key});
 
   @override
-  State<PostAnnouncementScreen> createState() => _PostAnnouncementScreenState();
+  ConsumerState<PostAnnouncementScreen> createState() =>
+      _PostAnnouncementScreenState();
 }
 
-class _PostAnnouncementScreenState extends State<PostAnnouncementScreen> {
+class _PostAnnouncementScreenState
+    extends ConsumerState<PostAnnouncementScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _dateController = TextEditingController();
@@ -24,6 +29,8 @@ class _PostAnnouncementScreenState extends State<PostAnnouncementScreen> {
     'Important Update',
   ];
   String _selectedType = 'General Notice';
+  bool _isSubmitting = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -32,6 +39,44 @@ class _PostAnnouncementScreenState extends State<PostAnnouncementScreen> {
     _dateController.dispose();
     _locationController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final titleErr = Validators.requiredField(
+      _titleController.text,
+      'Announcement title',
+    );
+    final descErr = Validators.requiredField(
+      _descriptionController.text,
+      'Description',
+    );
+    if (titleErr != null || descErr != null) {
+      setState(() => _error = titleErr ?? descErr);
+      return;
+    }
+    setState(() {
+      _isSubmitting = true;
+      _error = null;
+    });
+
+    try {
+      await ref
+          .read(announcementsViewModelProvider.notifier)
+          .createAnnouncement(
+            announcementType: _selectedType,
+            title: _titleController.text,
+            description: _descriptionController.text,
+            location: _locationController.text,
+          );
+      if (mounted) context.pop();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isSubmitting = false;
+          _error = e.toString();
+        });
+      }
+    }
   }
 
   @override
@@ -85,6 +130,23 @@ class _PostAnnouncementScreenState extends State<PostAnnouncementScreen> {
                   ),
                 ],
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFCEAEA),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _error!,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF991B1B),
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               const Text(
                 'Announcement Details',
@@ -206,65 +268,19 @@ class _PostAnnouncementScreenState extends State<PostAnnouncementScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              const Text(
-                'Attachment (Optional)',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 10),
-              _FormSectionCard(
-                child: Column(
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppTheme.background,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppTheme.border),
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 44,
-                            height: 44,
-                            decoration: const BoxDecoration(
-                              color: AppTheme.softSage,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.upload_file_outlined,
-                              color: AppTheme.forestDark,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          const Text(
-                            'Attach a supporting PDF or document',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton.icon(
-                            onPressed: () {},
-                            icon: const Icon(Icons.folder_outlined, size: 18),
-                            label: const Text('Choose File'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               const SizedBox(height: 24),
               FilledButton.icon(
-                onPressed: () => context.pop(),
-                icon: const Icon(Icons.campaign_rounded, size: 18),
+                onPressed: _isSubmitting ? null : _submit,
+                icon: _isSubmitting
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.campaign_rounded, size: 18),
                 label: const Text('Publish Announcement'),
               ),
               const SizedBox(height: 10),

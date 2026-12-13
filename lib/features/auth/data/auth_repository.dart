@@ -76,10 +76,7 @@ class SupabaseAuthRepository implements AuthRepository {
       final response = await _client.auth.signUp(
         email: email.trim(),
         password: password,
-        data: {
-          'full_name': fullName.trim(),
-          'roll_number': rollNumber.trim(),
-        },
+        data: {'full_name': fullName.trim(), 'roll_number': rollNumber.trim()},
       );
       final user = response.user;
       if (user == null) {
@@ -115,7 +112,8 @@ class SupabaseAuthRepository implements AuthRepository {
       }
       await _client
           .from('profiles')
-          .update({'full_name': fullName.trim()}).eq('id', user.id);
+          .update({'full_name': fullName.trim()})
+          .eq('id', user.id);
       final updated = await _fetchProfile(user.id);
       if (updated == null) {
         throw const AppException('Unable to reload profile.');

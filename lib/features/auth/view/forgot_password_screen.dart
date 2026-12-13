@@ -1,23 +1,61 @@
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
+import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class ForgotPasswordScreen extends StatefulWidget {
+class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
-class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final _emailController = TextEditingController();
+  bool _isSending = false;
+  String? _statusMessage;
+  bool _isError = false;
 
   @override
   void dispose() {
     _emailController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final err = Validators.email(_emailController.text);
+    if (err != null) {
+      setState(() {
+        _statusMessage = err;
+        _isError = true;
+      });
+      return;
+    }
+    setState(() {
+      _isSending = true;
+      _statusMessage = null;
+    });
+
+    final resultErr = await ref
+        .read(authViewModelProvider.notifier)
+        .sendPasswordReset(_emailController.text);
+
+    if (!mounted) return;
+    setState(() {
+      _isSending = false;
+      if (resultErr != null) {
+        _statusMessage = resultErr;
+        _isError = true;
+      } else {
+        _statusMessage = 'Password reset link sent to your email.';
+        _isError = false;
+      }
+    });
   }
 
   @override
@@ -75,6 +113,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   color: AppTheme.textSecondary,
                 ),
               ),
+              if (_statusMessage != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: _isError
+                        ? const Color(0xFFFCEAEA)
+                        : AppTheme.softSage,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _statusMessage!,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: _isError
+                          ? const Color(0xFF991B1B)
+                          : AppTheme.forestDark,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               ClassLabeledField(
                 label: 'Email Address',
@@ -84,8 +144,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () => context.pop(),
-                child: const Text('Send Reset Link'),
+                onPressed: _isSending ? null : _submit,
+                child: _isSending
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text('Send Reset Link'),
               ),
               const Spacer(flex: 3),
               Row(

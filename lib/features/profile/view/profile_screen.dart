@@ -1,14 +1,23 @@
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = ref.watch(authViewModelProvider).value;
+    final displayName = profile?.fullName ?? 'Student';
+    final displayEmail = profile?.email ?? 'Not signed in';
+    final displayRoll = profile?.rollNumber ?? '—';
+    final displayClass = profile?.className ?? '2nd Year CSE';
+    final initials = profile?.initials ?? 'ST';
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -20,7 +29,9 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   const Expanded(child: ClassBrandHeader()),
                   FilledButton.tonalIcon(
-                    onPressed: () => context.push(AppConstants.settingsRoute),
+                    onPressed: profile == null
+                        ? null
+                        : () => _showEditNameDialog(context, ref, displayName),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppTheme.softSage,
                       foregroundColor: AppTheme.textPrimary,
@@ -41,10 +52,10 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 18),
-              const Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Profile',
                     style: TextStyle(
                       fontSize: 28,
@@ -54,8 +65,8 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '2nd Year CSE',
-                    style: TextStyle(
+                    displayClass,
+                    style: const TextStyle(
                       fontSize: 13,
                       color: AppTheme.textSecondary,
                     ),
@@ -72,12 +83,12 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const CircleAvatar(
+                    CircleAvatar(
                       radius: 36,
-                      backgroundColor: Color(0xFFDCE6DE),
+                      backgroundColor: const Color(0xFFDCE6DE),
                       child: Text(
-                        'RK',
-                        style: TextStyle(
+                        initials,
+                        style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           color: AppTheme.textPrimary,
@@ -88,9 +99,9 @@ class ProfileScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          'Revanth Kumar',
-                          style: TextStyle(
+                        Text(
+                          displayName,
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             color: AppTheme.textPrimary,
@@ -106,9 +117,9 @@ class ProfileScreen extends StatelessWidget {
                             color: AppTheme.softSage,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Text(
-                            '● Student',
-                            style: TextStyle(
+                          child: Text(
+                            '● ${profile?.role == 'admin' ? 'Admin' : 'Student'}',
+                            style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: AppTheme.forestDark,
@@ -118,18 +129,18 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'revanth@example.com',
-                      style: TextStyle(
+                    Text(
+                      displayEmail,
+                      style: const TextStyle(
                         fontSize: 13,
                         color: AppTheme.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Computer Science and Engineering · 2nd Year',
+                    Text(
+                      displayClass,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: AppTheme.textPrimary,
@@ -137,7 +148,10 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     OutlinedButton.icon(
-                      onPressed: () => context.push(AppConstants.settingsRoute),
+                      onPressed: profile == null
+                          ? () => context.go(AppConstants.loginRoute)
+                          : () =>
+                                _showEditNameDialog(context, ref, displayName),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size.fromHeight(44),
                         backgroundColor: AppTheme.background,
@@ -146,14 +160,16 @@ class ProfileScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      icon: const Icon(
-                        Icons.edit_outlined,
+                      icon: Icon(
+                        profile == null
+                            ? Icons.login_rounded
+                            : Icons.edit_outlined,
                         size: 16,
                         color: AppTheme.textPrimary,
                       ),
-                      label: const Text(
-                        'Edit Profile',
-                        style: TextStyle(
+                      label: Text(
+                        profile == null ? 'Sign In' : 'Edit Profile',
+                        style: const TextStyle(
                           fontWeight: FontWeight.w600,
                           color: AppTheme.textPrimary,
                         ),
@@ -178,20 +194,20 @@ class ProfileScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: AppTheme.border),
                 ),
-                child: const Column(
+                child: Column(
                   children: [
-                    _ProfileInfoRow(label: 'Department', value: 'CSE'),
-                    Divider(height: 1, color: AppTheme.border),
-                    _ProfileInfoRow(label: 'Academic year', value: '2nd Year'),
-                    Divider(height: 1, color: AppTheme.border),
+                    _ProfileInfoRow(label: 'Class', value: displayClass),
+                    const Divider(height: 1, color: AppTheme.border),
+                    _ProfileInfoRow(label: 'Roll number', value: displayRoll),
+                    const Divider(height: 1, color: AppTheme.border),
                     _ProfileInfoRow(
-                      label: 'Institution',
-                      value: 'Sri Shanmugha College',
+                      label: 'Semester',
+                      value: 'Semester ${profile?.semester ?? 3}',
                     ),
-                    Divider(height: 1, color: AppTheme.border),
+                    const Divider(height: 1, color: AppTheme.border),
                     _ProfileInfoRow(
                       label: 'Student email',
-                      value: 'revanth@example.com',
+                      value: displayEmail,
                     ),
                   ],
                 ),
@@ -271,7 +287,12 @@ class ProfileScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               OutlinedButton.icon(
-                onPressed: () => context.go(AppConstants.welcomeRoute),
+                onPressed: () async {
+                  await ref.read(authViewModelProvider.notifier).signOut();
+                  if (context.mounted) {
+                    context.go(AppConstants.welcomeRoute);
+                  }
+                },
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
                   backgroundColor: AppTheme.surface,
@@ -299,6 +320,41 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+
+  Future<void> _showEditNameDialog(
+    BuildContext context,
+    WidgetRef ref,
+    String currentName,
+  ) async {
+    final controller = TextEditingController(text: currentName);
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit Full Name'),
+        content: TextField(
+          controller: controller,
+          decoration: const InputDecoration(hintText: 'Enter full name'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              final next = controller.text.trim();
+              if (next.isNotEmpty) {
+                await ref.read(authViewModelProvider.notifier).updateName(next);
+              }
+              if (dialogContext.mounted) Navigator.pop(dialogContext);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+  }
 }
 
 class _ProfileInfoRow extends StatelessWidget {
@@ -318,12 +374,16 @@ class _ProfileInfoRow extends StatelessWidget {
             label,
             style: const TextStyle(fontSize: 14, color: AppTheme.textSecondary),
           ),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.textPrimary,
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.textPrimary,
+              ),
             ),
           ),
         ],
