@@ -18,14 +18,14 @@ void main() {
 
     await tester.tap(find.text('Notes'));
     await tester.pumpAndSettle();
-    expect(find.text('Open Note Details'), findsOneWidget);
+    expect(find.text('Featured upload'), findsOneWidget);
 
     await tester.tap(find.text('Alerts'));
     await tester.pumpAndSettle();
-    expect(find.text('Notifications Center'), findsOneWidget);
+    expect(find.text('02 unread'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('Academic information'), findsOneWidget);
   });
 }
