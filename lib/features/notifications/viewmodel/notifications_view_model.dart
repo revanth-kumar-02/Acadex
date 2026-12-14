@@ -1,3 +1,4 @@
+import 'package:acadex/core/services/local_notification_service.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:acadex/features/notifications/data/notifications_repository.dart';
 import 'package:acadex/features/notifications/model/notification_model.dart';
@@ -25,7 +26,21 @@ class NotificationsViewModel
     final repo = ref.read(notificationsRepositoryProvider);
     _channel = repo.subscribeToUserNotifications(
       userId: profile.id,
-      onChange: () => refresh(),
+      onChange: () async {
+        final previousIds = (state.value ?? const []).map((n) => n.id).toSet();
+        await refresh();
+        final latestList = state.value ?? const [];
+        for (final item in latestList) {
+          if (!item.isRead && !previousIds.contains(item.id)) {
+            await LocalNotificationService.instance.show(
+              id: item.id.hashCode,
+              title: item.title,
+              body: item.message,
+            );
+            break;
+          }
+        }
+      },
     );
 
     ref.onDispose(() {

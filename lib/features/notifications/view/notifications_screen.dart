@@ -208,9 +208,17 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                               if (!context.mounted) return;
                               switch (item.referenceType) {
                                 case 'assignment':
-                                  context.go(AppConstants.assignmentsRoute);
+                                  context.push(
+                                    AppConstants.assignmentDetailsPath(
+                                      item.referenceId,
+                                    ),
+                                  );
                                 case 'note':
-                                  context.go(AppConstants.notesRoute);
+                                  context.push(
+                                    AppConstants.noteDetailsPath(
+                                      item.referenceId,
+                                    ),
+                                  );
                                 default:
                                   context.go(AppConstants.homeRoute);
                               }
