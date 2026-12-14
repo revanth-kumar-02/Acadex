@@ -327,7 +327,9 @@ class HomeScreen extends ConsumerWidget {
                                 title: assignment.title,
                                 subtitle: 'Posted by ${assignment.authorName}',
                                 onTap: () => context.push(
-                                  AppConstants.assignmentDetailsRoute,
+                                  AppConstants.assignmentDetailsPath(
+                                    assignment.id,
+                                  ),
                                 ),
                               ),
                             NoteFeedEntry(:final note) => _FeedItemCard(
@@ -338,8 +340,9 @@ class HomeScreen extends ConsumerWidget {
                               title: note.title,
                               subtitle:
                                   '${note.fileType} · ${note.formattedSize}',
-                              onTap: () =>
-                                  context.push(AppConstants.noteDetailsRoute),
+                              onTap: () => context.push(
+                                AppConstants.noteDetailsPath(note.id),
+                              ),
                             ),
                             AnnouncementFeedEntry(:final announcement) =>
                               _FeedItemCard(

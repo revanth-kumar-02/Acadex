@@ -1,5 +1,7 @@
+import 'package:acadex/core/config/supabase_config.dart';
 import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/widgets/app_shell.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:acadex/features/assignments/view/assignment_details_screen.dart';
 import 'package:acadex/features/assignments/view/assignments_screen.dart';
 import 'package:acadex/features/assignments/view/create_assignment_screen.dart';
@@ -20,8 +22,27 @@ import 'package:go_router/go_router.dart';
 
 /// Centralized router provider wiring all 15 Acadex screens.
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final authState = ref.watch(authViewModelProvider);
+
   return GoRouter(
     initialLocation: AppConstants.homeRoute,
+    redirect: (context, state) {
+      if (!SupabaseConfig.isConfigured || authState.isLoading) return null;
+      final isAuthenticated = authState.value != null;
+      final isAuthRoute =
+          state.matchedLocation == AppConstants.welcomeRoute ||
+          state.matchedLocation == AppConstants.loginRoute ||
+          state.matchedLocation == AppConstants.registerRoute ||
+          state.matchedLocation == AppConstants.forgotPasswordRoute;
+
+      if (!isAuthenticated && !isAuthRoute) {
+        return AppConstants.welcomeRoute;
+      }
+      if (isAuthenticated && isAuthRoute) {
+        return AppConstants.homeRoute;
+      }
+      return null;
+    },
     routes: [
       // Authentication routes
       GoRoute(
@@ -108,7 +129,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppConstants.assignmentDetailsRoute,
         name: 'assignmentDetails',
-        builder: (context, state) => const AssignmentDetailsScreen(),
+        builder: (context, state) => AssignmentDetailsScreen(
+          assignmentId: state.pathParameters['id'] ?? '',
+        ),
       ),
       GoRoute(
         path: AppConstants.createAssignmentRoute,
@@ -118,7 +141,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppConstants.noteDetailsRoute,
         name: 'noteDetails',
-        builder: (context, state) => const NoteDetailsScreen(),
+        builder: (context, state) =>
+            NoteDetailsScreen(noteId: state.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         path: AppConstants.uploadNotesRoute,

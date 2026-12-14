@@ -7,9 +7,5 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseConfig.initializeIfConfigured();
   await SupabaseConfig.initializeIfConfigured();
-  runApp(
-    const ProviderScope(
-      child: AcadexApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: AcadexApp()));
 }

@@ -17,9 +17,12 @@ abstract final class AppConstants {
 
   // Detail & creation routes
   static const String postAnnouncementRoute = '/post-announcement';
-  static const String assignmentDetailsRoute = '/assignments/details';
+  static const String assignmentDetailsRoute = '/assignments/details/:id';
   static const String createAssignmentRoute = '/assignments/create';
-  static const String noteDetailsRoute = '/notes/details';
+  static const String noteDetailsRoute = '/notes/details/:id';
   static const String uploadNotesRoute = '/notes/upload';
   static const String settingsRoute = '/settings';
+
+  static String assignmentDetailsPath(String id) => '/assignments/details/$id';
+  static String noteDetailsPath(String id) => '/notes/details/$id';
 }

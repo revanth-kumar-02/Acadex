@@ -52,6 +52,27 @@ class AssignmentsViewModel extends AsyncNotifier<List<AssignmentModel>> {
     await refresh();
   }
 
+  Future<void> updateAssignment({
+    required String id,
+    required String title,
+    required String subject,
+    required String description,
+    required DateTime assignedDate,
+    required DateTime deadline,
+  }) async {
+    await ref
+        .read(assignmentsRepositoryProvider)
+        .updateAssignment(
+          id: id,
+          title: title,
+          subject: subject,
+          description: description,
+          assignedDate: assignedDate,
+          deadline: deadline,
+        );
+    await refresh();
+  }
+
   Future<void> deleteAssignment(String id) async {
     await ref.read(assignmentsRepositoryProvider).deleteAssignment(id);
     await refresh();

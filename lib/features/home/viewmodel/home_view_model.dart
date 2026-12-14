@@ -60,6 +60,11 @@ class AnnouncementsViewModel extends AsyncNotifier<List<AnnouncementModel>> {
         );
     await refresh();
   }
+
+  Future<void> deleteAnnouncement(String id) async {
+    await ref.read(announcementsRepositoryProvider).deleteAnnouncement(id);
+    await refresh();
+  }
 }
 
 final announcementsViewModelProvider =

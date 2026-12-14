@@ -315,7 +315,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                                 const SizedBox(height: 16),
                                 FilledButton.icon(
                                   onPressed: () => context.push(
-                                    AppConstants.noteDetailsRoute,
+                                    AppConstants.noteDetailsPath(featured.id),
                                   ),
                                   style: FilledButton.styleFrom(
                                     minimumSize: const Size(0, 42),
@@ -381,8 +381,9 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                               padding: const EdgeInsets.only(bottom: 10),
                               child: _NoteListCard(
                                 item: note,
-                                onTap: () =>
-                                    context.push(AppConstants.noteDetailsRoute),
+                                onTap: () => context.push(
+                                  AppConstants.noteDetailsPath(note.id),
+                                ),
                               ),
                             ),
                           ),

@@ -324,7 +324,7 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                               child: _AssignmentCard(
                                 item: item,
                                 onTap: () => context.push(
-                                  AppConstants.assignmentDetailsRoute,
+                                  AppConstants.assignmentDetailsPath(item.id),
                                 ),
                               ),
                             ),

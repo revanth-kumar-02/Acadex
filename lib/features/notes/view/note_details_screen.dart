@@ -1,13 +1,50 @@
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
+import 'package:acadex/features/notes/model/note_model.dart';
+import 'package:acadex/features/notes/viewmodel/notes_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-class NoteDetailsScreen extends StatelessWidget {
-  const NoteDetailsScreen({super.key});
+class NoteDetailsScreen extends ConsumerWidget {
+  const NoteDetailsScreen({super.key, required this.noteId});
+
+  final String noteId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notes = ref.watch(notesViewModelProvider).value ?? const [];
+    final profile = ref.watch(authViewModelProvider).value;
+    final note = notes.cast<NoteModel?>().firstWhere(
+      (n) => n?.id == noteId,
+      orElse: () => null,
+    );
+
+    if (note == null) {
+      return Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClassBackButton(onPressed: () => context.pop()),
+                const Expanded(
+                  child: Center(child: Text('Note not found or deleted.')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final isOwner = profile?.id == note.uploadedBy;
+    final dateStr =
+        '${note.createdAt.day}/${note.createdAt.month}/${note.createdAt.year}';
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -28,25 +65,23 @@ class NoteDetailsScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: AppTheme.textPrimary,
                             ),
                           ),
                         ),
-                        Material(
-                          color: Colors.white,
-                          shape: const CircleBorder(
-                            side: BorderSide(color: AppTheme.border),
+                        if (isOwner)
+                          PopupMenuButton<String>(
+                            onSelected: (value) async {
+                              if (value == 'delete') {
+                                await _confirmDelete(context, ref, note);
+                              }
+                            },
+                            itemBuilder: (_) => const [
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Text('Delete'),
+                              ),
+                            ],
                           ),
-                          child: InkWell(
-                            customBorder: const CircleBorder(),
-                            onTap: () {},
-                            child: const SizedBox(
-                              width: 42,
-                              height: 42,
-                              child: Icon(Icons.more_vert_rounded, size: 20),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                     const SizedBox(height: 18),
@@ -62,9 +97,9 @@ class NoteDetailsScreen extends StatelessWidget {
                             color: AppTheme.softSage,
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Text(
-                            'Computer Networks',
-                            style: TextStyle(
+                          child: Text(
+                            note.subject,
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppTheme.textPrimary,
@@ -77,16 +112,15 @@ class NoteDetailsScreen extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: AppTheme.surface,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppTheme.border),
                           ),
-                          child: const Text(
-                            'PDF · 2.4 MB',
-                            style: TextStyle(
+                          child: Text(
+                            '${note.fileType} · ${note.formattedSize}',
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: AppTheme.textPrimary,
                             ),
                           ),
                         ),
@@ -108,22 +142,21 @@ class NoteDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 14),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Unit 3 — Computer Networks',
-                                style: TextStyle(
+                                note.title,
+                                style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
-                                  color: AppTheme.textPrimary,
                                 ),
                               ),
-                              SizedBox(height: 2),
+                              const SizedBox(height: 2),
                               Text(
-                                'Uploaded 23 June',
-                                style: TextStyle(
+                                'Uploaded $dateStr',
+                                style: const TextStyle(
                                   fontSize: 13,
                                   color: AppTheme.textSecondary,
                                 ),
@@ -134,176 +167,106 @@ class NoteDetailsScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 20),
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Preview',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: AppTheme.textPrimary,
-                          ),
-                        ),
-                        Text(
-                          'Page 1 of 12',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppTheme.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: AppTheme.surface,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppTheme.border),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text(
-                                '1 / 12',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppTheme.textSecondary,
-                                ),
-                              ),
-                              const Text(
-                                '100%',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppTheme.textPrimary,
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppTheme.softSage,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Text(
-                                  'Expand',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppTheme.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Divider(height: 24, color: AppTheme.border),
-                          const Text(
-                            'CS304 · COMPUTER NETWORKS',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            'Unit 3: Network Layer & Routing',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'The network layer moves packets from a sending host to a receiving host across intermediate routers using longest-prefix matching.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.5,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
                     const Text(
-                      'About this resource',
+                      'File',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppTheme.surface,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: AppTheme.border),
                       ),
-                      child: const Text(
-                        'Study material covering the Unit 3 concepts of Computer Networks.',
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.45,
-                          color: AppTheme.textPrimary,
-                        ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.insert_drive_file_outlined),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              note.fileName,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    if (note.description != null &&
+                        note.description!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      const Text(
+                        'About this resource',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: AppTheme.border),
+                        ),
+                        child: Text(
+                          note.description!,
+                          style: const TextStyle(fontSize: 14, height: 1.45),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     const Text(
                       'Uploaded by',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AppTheme.surface,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: AppTheme.border),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: [
                           CircleAvatar(
                             backgroundColor: AppTheme.softSage,
                             child: Text(
-                              'R',
-                              style: TextStyle(
+                              note.uploaderName.isNotEmpty
+                                  ? note.uploaderName[0].toUpperCase()
+                                  : 'S',
+                              style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 color: AppTheme.textPrimary,
                               ),
                             ),
                           ),
-                          SizedBox(width: 12),
+                          const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Revanth',
-                                style: TextStyle(
+                                note.uploaderName,
+                                style: const TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
-                                  color: AppTheme.textPrimary,
                                 ),
                               ),
                               Text(
-                                'Uploaded on 23 June',
-                                style: TextStyle(
+                                'Uploaded on $dateStr',
+                                style: const TextStyle(
                                   fontSize: 12,
                                   color: AppTheme.textSecondary,
                                 ),
@@ -319,47 +282,61 @@ class NoteDetailsScreen extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {},
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        backgroundColor: AppTheme.softSage,
-                        side: BorderSide.none,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      icon: const Icon(
-                        Icons.share_outlined,
-                        color: AppTheme.textPrimary,
-                        size: 18,
-                      ),
-                      label: const Text(
-                        'Share',
-                        style: TextStyle(
-                          color: AppTheme.textPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.download_rounded, size: 18),
-                      label: const Text('Download PDF'),
-                    ),
-                  ),
-                ],
+              child: FilledButton.icon(
+                onPressed: () => _openNoteFile(context, ref, note.fileUrl),
+                icon: const Icon(Icons.download_rounded, size: 18),
+                label: Text('Open / Download ${note.fileType}'),
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _openNoteFile(
+    BuildContext context,
+    WidgetRef ref,
+    String storagePath,
+  ) async {
+    try {
+      final url = await ref
+          .read(notesRepositoryProvider)
+          .getSignedNoteUrl(storagePath);
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    }
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    NoteModel note,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete Note?'),
+        content: const Text('This removes the file from class storage.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(notesViewModelProvider.notifier).deleteNote(note);
+      if (context.mounted) context.pop();
+    }
   }
 }

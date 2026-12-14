@@ -1,13 +1,56 @@
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/assignments/model/assignment_model.dart';
+import 'package:acadex/features/assignments/viewmodel/assignments_view_model.dart';
+import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-class AssignmentDetailsScreen extends StatelessWidget {
-  const AssignmentDetailsScreen({super.key});
+class AssignmentDetailsScreen extends ConsumerWidget {
+  const AssignmentDetailsScreen({super.key, required this.assignmentId});
+
+  final String assignmentId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final assignments =
+        ref.watch(assignmentsViewModelProvider).value ?? const [];
+    final profile = ref.watch(authViewModelProvider).value;
+    final assignment = assignments.cast<AssignmentModel?>().firstWhere(
+      (a) => a?.id == assignmentId,
+      orElse: () => null,
+    );
+
+    if (assignment == null) {
+      return Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClassBackButton(onPressed: () => context.pop()),
+                const Expanded(
+                  child: Center(
+                    child: Text('Assignment not found or deleted.'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final isOwner = profile?.id == assignment.createdBy;
+    final overdue = assignment.isOverdue;
+    final assignedStr =
+        '${assignment.assignedDate.day}/${assignment.assignedDate.month}/${assignment.assignedDate.year}';
+    final deadlineStr =
+        '${assignment.deadline.day}/${assignment.deadline.month}/${assignment.deadline.year}';
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -28,25 +71,30 @@ class AssignmentDetailsScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: AppTheme.textPrimary,
                             ),
                           ),
                         ),
-                        Material(
-                          color: Colors.white,
-                          shape: const CircleBorder(
-                            side: BorderSide(color: AppTheme.border),
+                        if (isOwner)
+                          PopupMenuButton<String>(
+                            onSelected: (value) async {
+                              if (value == 'edit') {
+                                await _showEditDialog(context, ref, assignment);
+                              } else if (value == 'delete') {
+                                await _confirmDelete(
+                                  context,
+                                  ref,
+                                  assignment.id,
+                                );
+                              }
+                            },
+                            itemBuilder: (_) => const [
+                              PopupMenuItem(value: 'edit', child: Text('Edit')),
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Text('Delete'),
+                              ),
+                            ],
                           ),
-                          child: InkWell(
-                            customBorder: const CircleBorder(),
-                            onTap: () {},
-                            child: const SizedBox(
-                              width: 42,
-                              height: 42,
-                              child: Icon(Icons.more_vert_rounded, size: 20),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                     const SizedBox(height: 20),
@@ -62,9 +110,9 @@ class AssignmentDetailsScreen extends StatelessWidget {
                             color: AppTheme.softSage,
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Text(
-                            'COMPUTER NETWORKS',
-                            style: TextStyle(
+                          child: Text(
+                            assignment.subject.toUpperCase(),
+                            style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: AppTheme.textPrimary,
@@ -77,42 +125,45 @@ class AssignmentDetailsScreen extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFDF3E7),
+                            color: overdue
+                                ? const Color(0xFFFCEAEA)
+                                : const Color(0xFFFDF3E7),
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Text(
-                            '● Upcoming',
+                          child: Text(
+                            overdue ? '● Overdue' : '● Upcoming',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFFB45309),
+                              color: overdue
+                                  ? const Color(0xFF991B1B)
+                                  : const Color(0xFFB45309),
                             ),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Network Security Assignment',
-                      style: TextStyle(
+                    Text(
+                      assignment.title,
+                      style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.5,
-                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Row(
+                    Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.person_outline,
                           size: 16,
                           color: AppTheme.textSecondary,
                         ),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Text(
-                          'Posted by Revanth  ·  20 June',
-                          style: TextStyle(
+                          'Posted by ${assignment.authorName} · $assignedStr',
+                          style: const TextStyle(
                             fontSize: 13,
                             color: AppTheme.textSecondary,
                           ),
@@ -141,11 +192,11 @@ class AssignmentDetailsScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                const Text(
                                   'Deadline',
                                   style: TextStyle(
                                     fontSize: 12,
@@ -153,8 +204,8 @@ class AssignmentDetailsScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '27 June',
-                                  style: TextStyle(
+                                  deadlineStr,
+                                  style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w800,
                                     color: AppTheme.textPrimary,
@@ -172,9 +223,11 @@ class AssignmentDetailsScreen extends StatelessWidget {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: const Text(
-                              '4 days remaining',
-                              style: TextStyle(
+                            child: Text(
+                              overdue
+                                  ? 'Overdue'
+                                  : '${assignment.daysRemaining} days left',
+                              style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.textPrimary,
@@ -190,24 +243,19 @@ class AssignmentDetailsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppTheme.surface,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: AppTheme.border),
                       ),
-                      child: const Text(
-                        'Complete the network security assignment covering the fundamental concepts of network threats, encryption techniques, authentication and secure communication protocols.',
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.5,
-                          color: AppTheme.textPrimary,
-                        ),
+                      child: Text(
+                        assignment.description,
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                     ),
                     const SizedBox(height: 22),
@@ -216,28 +264,27 @@ class AssignmentDetailsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Container(
                       decoration: BoxDecoration(
-                        color: AppTheme.surface,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: AppTheme.border),
                       ),
-                      child: const Column(
+                      child: Column(
                         children: [
+                          _InfoRow(label: 'Subject', value: assignment.subject),
+                          const Divider(height: 1, color: AppTheme.border),
+                          _InfoRow(label: 'Assigned date', value: assignedStr),
+                          const Divider(height: 1, color: AppTheme.border),
+                          _InfoRow(label: 'Deadline', value: deadlineStr),
+                          const Divider(height: 1, color: AppTheme.border),
                           _InfoRow(
-                            label: 'Subject',
-                            value: 'Computer Networks',
+                            label: 'Posted by',
+                            value: assignment.authorName,
                           ),
-                          Divider(height: 1, color: AppTheme.border),
-                          _InfoRow(label: 'Assigned date', value: '20 June'),
-                          Divider(height: 1, color: AppTheme.border),
-                          _InfoRow(label: 'Deadline', value: '27 June'),
-                          Divider(height: 1, color: AppTheme.border),
-                          _InfoRow(label: 'Posted by', value: 'Revanth'),
                         ],
                       ),
                     ),
@@ -245,18 +292,124 @@ class AssignmentDetailsScreen extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: FilledButton.icon(
-                onPressed: () {},
-                icon: const Icon(Icons.download_rounded, size: 18),
-                label: const Text('Download Attachment'),
+            if (assignment.attachmentUrl != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: FilledButton.icon(
+                  onPressed: () =>
+                      _openAttachment(context, ref, assignment.attachmentUrl!),
+                  icon: const Icon(Icons.download_rounded, size: 18),
+                  label: Text(
+                    assignment.attachmentName ?? 'Download Attachment',
+                  ),
+                ),
               ),
-            ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _openAttachment(
+    BuildContext context,
+    WidgetRef ref,
+    String storagePath,
+  ) async {
+    try {
+      final url = await ref
+          .read(assignmentsRepositoryProvider)
+          .getSignedAttachmentUrl(storagePath);
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    }
+  }
+
+  Future<void> _showEditDialog(
+    BuildContext context,
+    WidgetRef ref,
+    AssignmentModel assignment,
+  ) async {
+    final titleCtrl = TextEditingController(text: assignment.title);
+    final descCtrl = TextEditingController(text: assignment.description);
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit Assignment'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: titleCtrl,
+              decoration: const InputDecoration(labelText: 'Title'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: descCtrl,
+              maxLines: 3,
+              decoration: const InputDecoration(labelText: 'Description'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              await ref
+                  .read(assignmentsViewModelProvider.notifier)
+                  .updateAssignment(
+                    id: assignment.id,
+                    title: titleCtrl.text,
+                    subject: assignment.subject,
+                    description: descCtrl.text,
+                    assignedDate: assignment.assignedDate,
+                    deadline: assignment.deadline,
+                  );
+              if (dialogContext.mounted) Navigator.pop(dialogContext);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    titleCtrl.dispose();
+    descCtrl.dispose();
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    String id,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete Assignment?'),
+        content: const Text('This action cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref
+          .read(assignmentsViewModelProvider.notifier)
+          .deleteAssignment(id);
+      if (context.mounted) context.pop();
+    }
   }
 }
 
@@ -279,11 +432,7 @@ class _InfoRow extends StatelessWidget {
           ),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.textPrimary,
-            ),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ],
       ),
