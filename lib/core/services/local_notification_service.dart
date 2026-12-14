@@ -19,7 +19,7 @@ class LocalNotificationService {
     if (_initialized || kIsWeb) return;
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const settings = InitializationSettings(android: androidInit);
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(settings);
 
     final androidPlugin = _plugin
         .resolvePlatformSpecificImplementation<
@@ -52,11 +52,6 @@ class LocalNotificationService {
         priority: Priority.high,
       ),
     );
-    await _plugin.show(
-      id: id,
-      title: title,
-      body: body,
-      notificationDetails: details,
-    );
+    await _plugin.show(id, title, body, details);
   }
 }
