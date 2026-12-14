@@ -69,14 +69,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFFDDE3DC), Color(0xFFEBECE7)],
-                      ),
-                    ),
+                  Image.asset(
+                    'assets/images/login_study_banner.jpg',
+                    fit: BoxFit.cover,
                   ),
                   Positioned(
                     bottom: 0,
