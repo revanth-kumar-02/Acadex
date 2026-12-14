@@ -11,6 +11,7 @@ class AnnouncementModel {
     this.authorName = 'Classmate',
     this.eventDate,
     this.location,
+    this.attachmentUrl,
   });
 
   final String id;
@@ -23,6 +24,7 @@ class AnnouncementModel {
   final String authorName;
   final DateTime? eventDate;
   final String? location;
+  final String? attachmentUrl;
 
   factory AnnouncementModel.fromJson(Map<String, dynamic> json) {
     final profile = json['profiles'] as Map<String, dynamic>?;
@@ -40,6 +42,7 @@ class AnnouncementModel {
           ? DateTime.parse(json['event_date'] as String)
           : null,
       location: json['location'] as String?,
+      attachmentUrl: json['attachment_url'] as String?,
     );
   }
 }

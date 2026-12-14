@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:acadex/core/config/supabase_config.dart';
 import 'package:acadex/core/errors/app_exception.dart';
 import 'package:acadex/features/home/model/announcement_model.dart';
@@ -22,9 +24,26 @@ abstract interface class AnnouncementsRepository {
     required String description,
     DateTime? eventDate,
     String? location,
+    Uint8List? attachmentBytes,
+    String? attachmentName,
+  });
+
+  Future<String> getSignedAttachmentUrl(String storagePath);
+
+  Future<void> updateAnnouncement({
+    required String id,
+    required String announcementType,
+    required String title,
+    required String description,
+    DateTime? eventDate,
+    String? location,
   });
 
   Future<void> deleteAnnouncement(String id);
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  });
 }
 
 class SupabaseAnnouncementsRepository implements AnnouncementsRepository {
@@ -83,11 +102,23 @@ class SupabaseAnnouncementsRepository implements AnnouncementsRepository {
     required String description,
     DateTime? eventDate,
     String? location,
+    Uint8List? attachmentBytes,
+    String? attachmentName,
   }) async {
     try {
       final user = _client.auth.currentUser;
       if (user == null) {
         throw const AppException('Please log in to publish an announcement.');
+      }
+
+      String? storagePath;
+      if (attachmentBytes != null && attachmentName != null) {
+        final safeName =
+            '${DateTime.now().millisecondsSinceEpoch}_$attachmentName';
+        storagePath = '$classId/${user.id}/$safeName';
+        await _client.storage
+            .from('assignment-attachments')
+            .uploadBinary(storagePath, attachmentBytes);
       }
 
       final inserted = await _client
@@ -101,6 +132,7 @@ class SupabaseAnnouncementsRepository implements AnnouncementsRepository {
             'location': (location == null || location.trim().isEmpty)
                 ? null
                 : location.trim(),
+            'attachment_url': storagePath,
             'created_by': user.id,
           })
           .select('*, profiles(full_name)')
@@ -113,11 +145,72 @@ class SupabaseAnnouncementsRepository implements AnnouncementsRepository {
   }
 
   @override
+  Future<String> getSignedAttachmentUrl(String storagePath) async {
+    try {
+      return await _client.storage
+          .from('assignment-attachments')
+          .createSignedUrl(storagePath, 300);
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<void> updateAnnouncement({
+    required String id,
+    required String announcementType,
+    required String title,
+    required String description,
+    DateTime? eventDate,
+    String? location,
+  }) async {
+    try {
+      await _client
+          .from('announcements')
+          .update({
+            'announcement_type': announcementType,
+            'title': title.trim(),
+            'description': description.trim(),
+            'event_date': eventDate?.toIso8601String().split('T').first,
+            'location': (location == null || location.trim().isEmpty)
+                ? null
+                : location.trim(),
+          })
+          .eq('id', id);
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
   Future<void> deleteAnnouncement(String id) async {
     try {
       await _client.from('announcements').delete().eq('id', id);
     } catch (e) {
       throw AppException.from(e);
     }
+  }
+
+  @override
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  }) {
+    if (!SupabaseConfig.isConfigured || classId.isEmpty) return null;
+    final channel = _client.channel('announcements_$classId');
+    channel
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'announcements',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'class_id',
+            value: classId,
+          ),
+          callback: (_) => onChange(),
+        )
+        .subscribe();
+    return channel;
   }
 }

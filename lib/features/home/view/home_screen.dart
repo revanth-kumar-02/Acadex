@@ -3,12 +3,14 @@ import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
 import 'package:acadex/features/assignments/viewmodel/assignments_view_model.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
+import 'package:acadex/features/home/model/announcement_model.dart';
 import 'package:acadex/features/home/viewmodel/home_view_model.dart';
 import 'package:acadex/features/notes/viewmodel/notes_view_model.dart';
 import 'package:acadex/features/notifications/viewmodel/notifications_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -353,7 +355,12 @@ class HomeScreen extends ConsumerWidget {
                                 title: announcement.title,
                                 subtitle:
                                     'Posted by ${announcement.authorName}',
-                                onTap: () {},
+                                onTap: () => _showAnnouncementSheet(
+                                  context,
+                                  ref,
+                                  announcement,
+                                  profile?.id == announcement.createdBy,
+                                ),
                               ),
                           },
                         );
@@ -367,6 +374,188 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _showAnnouncementSheet(
+    BuildContext context,
+    WidgetRef ref,
+    AnnouncementModel announcement,
+    bool isOwner,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.softSage,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      announcement.announcementType,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.textPrimary,
+                      ),
+                    ),
+                  ),
+                  if (isOwner)
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Edit',
+                          icon: const Icon(Icons.edit_outlined, size: 20),
+                          onPressed: () async {
+                            Navigator.pop(sheetContext);
+                            await _showEditAnnouncementDialog(
+                              context,
+                              ref,
+                              announcement,
+                            );
+                          },
+                        ),
+                        IconButton(
+                          tooltip: 'Delete',
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            size: 20,
+                            color: Color(0xFFB91C1C),
+                          ),
+                          onPressed: () async {
+                            Navigator.pop(sheetContext);
+                            await ref
+                                .read(announcementsViewModelProvider.notifier)
+                                .deleteAnnouncement(announcement.id);
+                          },
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                announcement.title,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Posted by ${announcement.authorName}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppTheme.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                announcement.description,
+                style: const TextStyle(fontSize: 14, height: 1.5),
+              ),
+              if (announcement.location != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Location: ${announcement.location}',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+              if (announcement.attachmentUrl != null) ...[
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () async {
+                    final url = await ref
+                        .read(announcementsRepositoryProvider)
+                        .getSignedAttachmentUrl(announcement.attachmentUrl!);
+                    await launchUrl(
+                      Uri.parse(url),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                  icon: const Icon(Icons.download_rounded, size: 18),
+                  label: const Text('Open Attachment'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showEditAnnouncementDialog(
+    BuildContext context,
+    WidgetRef ref,
+    AnnouncementModel announcement,
+  ) async {
+    final titleCtrl = TextEditingController(text: announcement.title);
+    final descCtrl = TextEditingController(text: announcement.description);
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit Announcement'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: titleCtrl,
+              decoration: const InputDecoration(labelText: 'Title'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: descCtrl,
+              maxLines: 3,
+              decoration: const InputDecoration(labelText: 'Description'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              await ref
+                  .read(announcementsViewModelProvider.notifier)
+                  .updateAnnouncement(
+                    id: announcement.id,
+                    announcementType: announcement.announcementType,
+                    title: titleCtrl.text,
+                    description: descCtrl.text,
+                    eventDate: announcement.eventDate,
+                    location: announcement.location,
+                  );
+              if (dialogContext.mounted) Navigator.pop(dialogContext);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    titleCtrl.dispose();
+    descCtrl.dispose();
   }
 
   void _showCreateSheet(BuildContext context) {

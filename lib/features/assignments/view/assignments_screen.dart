@@ -329,6 +329,18 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                               ),
                             ),
                           ),
+                        if (ref
+                            .read(assignmentsViewModelProvider.notifier)
+                            .hasMore)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: OutlinedButton(
+                              onPressed: () => ref
+                                  .read(assignmentsViewModelProvider.notifier)
+                                  .loadMore(),
+                              child: const Text('Load more'),
+                            ),
+                          ),
                       ],
                     );
                   },

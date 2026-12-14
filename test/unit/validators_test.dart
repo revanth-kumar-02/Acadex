@@ -1,5 +1,6 @@
 import 'package:acadex/core/errors/app_exception.dart';
 import 'package:acadex/core/utils/validators.dart';
+import 'package:acadex/features/profile/viewmodel/notification_prefs_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -78,6 +79,23 @@ void main() {
         ex.message,
         'Your email or roll number is not on the approved 2nd-year class list.',
       );
+    });
+  });
+
+  group('NotificationPrefsState', () {
+    test('respects master and per-category alert toggles', () {
+      const allOn = NotificationPrefsState();
+      expect(allOn.shouldShowLocalAlert('assignment'), isTrue);
+      expect(allOn.shouldShowLocalAlert('note'), isTrue);
+      expect(allOn.shouldShowLocalAlert('announcement'), isTrue);
+
+      const mutedAll = NotificationPrefsState(allEnabled: false);
+      expect(mutedAll.shouldShowLocalAlert('assignment'), isFalse);
+      expect(mutedAll.shouldShowLocalAlert('note'), isFalse);
+
+      const notesOff = NotificationPrefsState(notesEnabled: false);
+      expect(notesOff.shouldShowLocalAlert('assignment'), isTrue);
+      expect(notesOff.shouldShowLocalAlert('note'), isFalse);
     });
   });
 }

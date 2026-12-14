@@ -34,6 +34,10 @@ abstract interface class AssignmentsRepository {
 
   Future<void> deleteAssignment(String id);
   Future<String> getSignedAttachmentUrl(String storagePath);
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  });
 }
 
 class SupabaseAssignmentsRepository implements AssignmentsRepository {
@@ -158,5 +162,28 @@ class SupabaseAssignmentsRepository implements AssignmentsRepository {
     } catch (e) {
       throw AppException.from(e);
     }
+  }
+
+  @override
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  }) {
+    if (!SupabaseConfig.isConfigured || classId.isEmpty) return null;
+    final channel = _client.channel('assignments_$classId');
+    channel
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'assignments',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'class_id',
+            value: classId,
+          ),
+          callback: (_) => onChange(),
+        )
+        .subscribe();
+    return channel;
   }
 }

@@ -2,6 +2,7 @@ import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -83,16 +84,26 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 child: Column(
                   children: [
-                    CircleAvatar(
-                      radius: 36,
-                      backgroundColor: const Color(0xFFDCE6DE),
-                      child: Text(
-                        initials,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.textPrimary,
-                        ),
+                    GestureDetector(
+                      onTap: profile == null
+                          ? null
+                          : () => _pickAndUploadAvatar(context, ref),
+                      child: CircleAvatar(
+                        radius: 36,
+                        backgroundColor: const Color(0xFFDCE6DE),
+                        backgroundImage: profile?.avatarUrl != null
+                            ? NetworkImage(profile!.avatarUrl!)
+                            : null,
+                        child: profile?.avatarUrl == null
+                            ? Text(
+                                initials,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTheme.textPrimary,
+                                ),
+                              )
+                            : null,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -319,6 +330,31 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _pickAndUploadAvatar(BuildContext context, WidgetRef ref) async {
+    final files = await FilePicker.pickFiles(type: FileType.image);
+    if (files.isEmpty) return;
+    final file = files.first;
+    final bytes = await file.readAsBytes();
+    if (bytes.length > 2 * 1024 * 1024) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Avatar must be 2 MB or smaller.')),
+        );
+      }
+      return;
+    }
+    try {
+      await ref
+          .read(authViewModelProvider.notifier)
+          .uploadAvatar(bytes: bytes, fileName: file.name);
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    }
   }
 
   Future<void> _showEditNameDialog(

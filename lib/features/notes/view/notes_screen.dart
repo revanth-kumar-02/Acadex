@@ -387,6 +387,16 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                               ),
                             ),
                           ),
+                        if (ref.read(notesViewModelProvider.notifier).hasMore)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: OutlinedButton(
+                              onPressed: () => ref
+                                  .read(notesViewModelProvider.notifier)
+                                  .loadMore(),
+                              child: const Text('Load more'),
+                            ),
+                          ),
                       ],
                     );
                   },

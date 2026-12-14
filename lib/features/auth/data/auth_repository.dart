@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:acadex/core/config/supabase_config.dart';
 import 'package:acadex/core/errors/app_exception.dart';
 import 'package:acadex/features/auth/model/student_profile.dart';
@@ -17,6 +19,10 @@ abstract interface class AuthRepository {
   });
   Future<void> sendPasswordReset(String email);
   Future<StudentProfile> updateProfileName(String fullName);
+  Future<StudentProfile> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  });
   Future<void> signOut();
 }
 
@@ -113,6 +119,40 @@ class SupabaseAuthRepository implements AuthRepository {
       await _client
           .from('profiles')
           .update({'full_name': fullName.trim()})
+          .eq('id', user.id);
+      final updated = await _fetchProfile(user.id);
+      if (updated == null) {
+        throw const AppException('Unable to reload profile.');
+      }
+      return updated;
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<StudentProfile> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  }) async {
+    try {
+      final user = _client.auth.currentUser;
+      if (user == null) {
+        throw const AppException('Session expired. Please log in again.');
+      }
+      final ext = fileName.split('.').last.toLowerCase();
+      final path = '${user.id}/avatar.$ext';
+      await _client.storage
+          .from('avatars')
+          .uploadBinary(
+            path,
+            bytes,
+            fileOptions: const FileOptions(upsert: true),
+          );
+      final publicUrl = _client.storage.from('avatars').getPublicUrl(path);
+      await _client
+          .from('profiles')
+          .update({'avatar_url': publicUrl})
           .eq('id', user.id);
       final updated = await _fetchProfile(user.id);
       if (updated == null) {

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:acadex/features/auth/data/auth_repository.dart';
 import 'package:acadex/features/auth/model/student_profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -55,6 +57,16 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
     final updated = await ref
         .read(authRepositoryProvider)
         .updateProfileName(fullName);
+    state = AsyncData(updated);
+  }
+
+  Future<void> uploadAvatar({
+    required Uint8List bytes,
+    required String fileName,
+  }) async {
+    final updated = await ref
+        .read(authRepositoryProvider)
+        .uploadAvatar(bytes: bytes, fileName: fileName);
     state = AsyncData(updated);
   }
 

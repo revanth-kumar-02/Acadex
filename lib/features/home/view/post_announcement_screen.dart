@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
 import 'package:acadex/features/home/viewmodel/home_view_model.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,8 +21,10 @@ class _PostAnnouncementScreenState
     extends ConsumerState<PostAnnouncementScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final _dateController = TextEditingController();
   final _locationController = TextEditingController();
+  DateTime? _eventDate;
+  Uint8List? _attachmentBytes;
+  String? _attachmentName;
 
   static const _types = [
     'General Notice',
@@ -36,9 +41,32 @@ class _PostAnnouncementScreenState
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
-    _dateController.dispose();
     _locationController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickFile() async {
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: Validators.allowedAssignmentExtensions.toList(),
+    );
+    if (files.isEmpty) return;
+    final file = files.first;
+    final bytes = await file.readAsBytes();
+    final err = Validators.validateFile(
+      fileName: file.name,
+      sizeBytes: bytes.length,
+      allowedExtensions: Validators.allowedAssignmentExtensions,
+    );
+    if (err != null) {
+      setState(() => _error = err);
+      return;
+    }
+    setState(() {
+      _attachmentBytes = bytes;
+      _attachmentName = file.name;
+      _error = null;
+    });
   }
 
   Future<void> _submit() async {
@@ -66,7 +94,10 @@ class _PostAnnouncementScreenState
             announcementType: _selectedType,
             title: _titleController.text,
             description: _descriptionController.text,
+            eventDate: _eventDate,
             location: _locationController.text,
+            attachmentBytes: _attachmentBytes,
+            attachmentName: _attachmentName,
           );
       if (mounted) context.pop();
     } catch (e) {
@@ -242,14 +273,32 @@ class _PostAnnouncementScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClassLabeledField(
-                      label: 'Event or Effective Date',
-                      hint: 'dd/mm/yyyy',
-                      controller: _dateController,
-                      suffixIcon: const Icon(
-                        Icons.calendar_today_outlined,
-                        size: 18,
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Event or Effective Date'),
+                      subtitle: Text(
+                        _eventDate == null
+                            ? 'Optional (tap to select)'
+                            : '${_eventDate!.day}/${_eventDate!.month}/${_eventDate!.year}',
                       ),
+                      trailing: _eventDate == null
+                          ? const Icon(Icons.calendar_today_outlined, size: 18)
+                          : IconButton(
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                              onPressed: () =>
+                                  setState(() => _eventDate = null),
+                            ),
+                      onTap: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: _eventDate ?? DateTime.now(),
+                          firstDate: DateTime(2024),
+                          lastDate: DateTime(2030),
+                        );
+                        if (picked != null) {
+                          setState(() => _eventDate = picked);
+                        }
+                      },
                     ),
                     const SizedBox(height: 6),
                     const Text(
@@ -264,6 +313,37 @@ class _PostAnnouncementScreenState
                       label: 'Location',
                       hint: 'e.g. Seminar Hall 2',
                       controller: _locationController,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Attachment (Optional)',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 10),
+              _FormSectionCard(
+                child: Row(
+                  children: [
+                    const Icon(Icons.attach_file_rounded),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _attachmentName ?? 'Attach PDF or DOCX (max 10 MB)',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
+                    OutlinedButton(
+                      onPressed: _pickFile,
+                      child: Text(
+                        _attachmentName == null ? 'Choose File' : 'Change',
+                      ),
                     ),
                   ],
                 ),

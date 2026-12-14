@@ -3,26 +3,18 @@ import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/theme/theme_provider.dart';
 import 'package:acadex/core/widgets/class_components.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
+import 'package:acadex/features/profile/viewmodel/notification_prefs_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class SettingsScreen extends ConsumerStatefulWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  bool _allNotifications = true;
-  bool _assignmentUpdates = true;
-  bool _newNotes = true;
-  bool _classAnnouncements = true;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final prefs = ref.watch(notificationPrefsProvider);
     final appearanceLabel = switch (themeMode) {
       ThemeMode.light => 'Light',
       ThemeMode.dark => 'Dark',
@@ -158,7 +150,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 child: Column(
                   children: [
                     SwitchListTile(
-                      value: _allNotifications,
+                      value: prefs.allEnabled,
                       activeThumbColor: Colors.white,
                       activeTrackColor: AppTheme.forestDark,
                       title: const Text(
@@ -172,11 +164,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         'Enable or pause all Class alerts',
                         style: TextStyle(fontSize: 12),
                       ),
-                      onChanged: (v) => setState(() => _allNotifications = v),
+                      onChanged: (v) => ref
+                          .read(notificationPrefsProvider.notifier)
+                          .setAll(v),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     SwitchListTile(
-                      value: _assignmentUpdates,
+                      value: prefs.assignmentsEnabled,
                       activeThumbColor: Colors.white,
                       activeTrackColor: AppTheme.forestDark,
                       title: const Text(
@@ -190,11 +184,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         'New tasks, deadline reminders, and edits',
                         style: TextStyle(fontSize: 12),
                       ),
-                      onChanged: (v) => setState(() => _assignmentUpdates = v),
+                      onChanged: (v) => ref
+                          .read(notificationPrefsProvider.notifier)
+                          .setAssignments(v),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     SwitchListTile(
-                      value: _newNotes,
+                      value: prefs.notesEnabled,
                       activeThumbColor: Colors.white,
                       activeTrackColor: AppTheme.forestDark,
                       title: const Text(
@@ -208,11 +204,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         'Study PDFs and unit materials shared',
                         style: TextStyle(fontSize: 12),
                       ),
-                      onChanged: (v) => setState(() => _newNotes = v),
+                      onChanged: (v) => ref
+                          .read(notificationPrefsProvider.notifier)
+                          .setNotes(v),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     SwitchListTile(
-                      value: _classAnnouncements,
+                      value: prefs.announcementsEnabled,
                       activeThumbColor: Colors.white,
                       activeTrackColor: AppTheme.forestDark,
                       title: const Text(
@@ -226,7 +224,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         'Placement sessions, hackathons, updates',
                         style: TextStyle(fontSize: 12),
                       ),
-                      onChanged: (v) => setState(() => _classAnnouncements = v),
+                      onChanged: (v) => ref
+                          .read(notificationPrefsProvider.notifier)
+                          .setAnnouncements(v),
                     ),
                   ],
                 ),

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:acadex/features/assignments/model/assignment_model.dart';
 import 'package:acadex/features/assignments/viewmodel/assignments_view_model.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
@@ -6,6 +8,7 @@ import 'package:acadex/features/home/model/announcement_model.dart';
 import 'package:acadex/features/notes/model/note_model.dart';
 import 'package:acadex/features/notes/viewmodel/notes_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 final announcementsRepositoryProvider = Provider<AnnouncementsRepository>((
   ref,
@@ -23,13 +26,23 @@ final classSubjectsProvider = FutureProvider<List<String>>((ref) async {
 });
 
 class AnnouncementsViewModel extends AsyncNotifier<List<AnnouncementModel>> {
+  RealtimeChannel? _channel;
+
   @override
   Future<List<AnnouncementModel>> build() async {
     final profile = ref.watch(authViewModelProvider).value;
+    _channel?.unsubscribe();
+    _channel = null;
     if (profile == null) return const [];
-    return ref
-        .read(announcementsRepositoryProvider)
-        .fetchAnnouncements(classId: profile.classId);
+
+    final repo = ref.read(announcementsRepositoryProvider);
+    _channel = repo.subscribeToClass(
+      classId: profile.classId,
+      onChange: () => refresh(),
+    );
+    ref.onDispose(() => _channel?.unsubscribe());
+
+    return repo.fetchAnnouncements(classId: profile.classId);
   }
 
   Future<void> refresh() async {
@@ -43,6 +56,8 @@ class AnnouncementsViewModel extends AsyncNotifier<List<AnnouncementModel>> {
     required String description,
     DateTime? eventDate,
     String? location,
+    Uint8List? attachmentBytes,
+    String? attachmentName,
   }) async {
     final profile = ref.read(authViewModelProvider).value;
     if (profile == null) {
@@ -52,6 +67,29 @@ class AnnouncementsViewModel extends AsyncNotifier<List<AnnouncementModel>> {
         .read(announcementsRepositoryProvider)
         .createAnnouncement(
           classId: profile.classId,
+          announcementType: announcementType,
+          title: title,
+          description: description,
+          eventDate: eventDate,
+          location: location,
+          attachmentBytes: attachmentBytes,
+          attachmentName: attachmentName,
+        );
+    await refresh();
+  }
+
+  Future<void> updateAnnouncement({
+    required String id,
+    required String announcementType,
+    required String title,
+    required String description,
+    DateTime? eventDate,
+    String? location,
+  }) async {
+    await ref
+        .read(announcementsRepositoryProvider)
+        .updateAnnouncement(
+          id: id,
           announcementType: announcementType,
           title: title,
           description: description,

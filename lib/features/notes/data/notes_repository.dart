@@ -21,8 +21,19 @@ abstract interface class NotesRepository {
     String? description,
   });
 
+  Future<void> updateNote({
+    required String id,
+    required String title,
+    required String subject,
+    String? description,
+  });
+
   Future<void> deleteNote(NoteModel note);
   Future<String> getSignedNoteUrl(String storagePath);
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  });
 }
 
 class SupabaseNotesRepository implements NotesRepository {
@@ -98,6 +109,29 @@ class SupabaseNotesRepository implements NotesRepository {
   }
 
   @override
+  Future<void> updateNote({
+    required String id,
+    required String title,
+    required String subject,
+    String? description,
+  }) async {
+    try {
+      await _client
+          .from('notes')
+          .update({
+            'title': title.trim(),
+            'subject': subject.trim(),
+            'description': (description == null || description.trim().isEmpty)
+                ? null
+                : description.trim(),
+          })
+          .eq('id', id);
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
   Future<void> deleteNote(NoteModel note) async {
     try {
       await _client.storage.from(_bucket).remove([note.fileUrl]);
@@ -116,5 +150,28 @@ class SupabaseNotesRepository implements NotesRepository {
     } catch (e) {
       throw AppException.from(e);
     }
+  }
+
+  @override
+  RealtimeChannel? subscribeToClass({
+    required String classId,
+    required void Function() onChange,
+  }) {
+    if (!SupabaseConfig.isConfigured || classId.isEmpty) return null;
+    final channel = _client.channel('notes_$classId');
+    channel
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'notes',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'class_id',
+            value: classId,
+          ),
+          callback: (_) => onChange(),
+        )
+        .subscribe();
+    return channel;
   }
 }

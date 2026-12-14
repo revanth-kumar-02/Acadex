@@ -2,6 +2,7 @@ import 'package:acadex/core/services/local_notification_service.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:acadex/features/notifications/data/notifications_repository.dart';
 import 'package:acadex/features/notifications/model/notification_model.dart';
+import 'package:acadex/features/profile/viewmodel/notification_prefs_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -32,11 +33,14 @@ class NotificationsViewModel
         final latestList = state.value ?? const [];
         for (final item in latestList) {
           if (!item.isRead && !previousIds.contains(item.id)) {
-            await LocalNotificationService.instance.show(
-              id: item.id.hashCode,
-              title: item.title,
-              body: item.message,
-            );
+            final prefs = ref.read(notificationPrefsProvider);
+            if (prefs.shouldShowLocalAlert(item.eventType)) {
+              await LocalNotificationService.instance.show(
+                id: item.id.hashCode,
+                title: item.title,
+                body: item.message,
+              );
+            }
             break;
           }
         }

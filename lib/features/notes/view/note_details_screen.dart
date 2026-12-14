@@ -71,11 +71,14 @@ class NoteDetailsScreen extends ConsumerWidget {
                         if (isOwner)
                           PopupMenuButton<String>(
                             onSelected: (value) async {
-                              if (value == 'delete') {
+                              if (value == 'edit') {
+                                await _showEditDialog(context, ref, note);
+                              } else if (value == 'delete') {
                                 await _confirmDelete(context, ref, note);
                               }
                             },
                             itemBuilder: (_) => const [
+                              PopupMenuItem(value: 'edit', child: Text('Edit')),
                               PopupMenuItem(
                                 value: 'delete',
                                 child: Text('Delete'),
@@ -310,6 +313,58 @@ class NoteDetailsScreen extends ConsumerWidget {
             .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     }
+  }
+
+  Future<void> _showEditDialog(
+    BuildContext context,
+    WidgetRef ref,
+    NoteModel note,
+  ) async {
+    final titleCtrl = TextEditingController(text: note.title);
+    final descCtrl = TextEditingController(text: note.description ?? '');
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit Note'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: titleCtrl,
+              decoration: const InputDecoration(labelText: 'Title'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: descCtrl,
+              maxLines: 3,
+              decoration: const InputDecoration(labelText: 'Description'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              await ref
+                  .read(notesViewModelProvider.notifier)
+                  .updateNote(
+                    id: note.id,
+                    title: titleCtrl.text,
+                    subject: note.subject,
+                    description: descCtrl.text,
+                  );
+              if (dialogContext.mounted) Navigator.pop(dialogContext);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    titleCtrl.dispose();
+    descCtrl.dispose();
   }
 
   Future<void> _confirmDelete(
