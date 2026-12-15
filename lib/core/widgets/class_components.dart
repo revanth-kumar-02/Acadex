@@ -95,6 +95,7 @@ class ClassLabeledField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.suffixIcon,
+    this.onChanged,
   });
 
   final String label;
@@ -103,6 +104,7 @@ class ClassLabeledField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final Widget? suffixIcon;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -122,6 +124,7 @@ class ClassLabeledField extends StatelessWidget {
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
+          onChanged: onChanged,
           decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
         ),
       ],

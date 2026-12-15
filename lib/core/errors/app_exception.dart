@@ -17,7 +17,9 @@ class AppException implements Exception {
           msg.contains('already exists')) {
         return const AppException('An account with this email already exists.');
       }
-      if (msg.contains('not_in_allowlist') || msg.contains('allowlist')) {
+      if (msg.contains('not_in_allowlist') ||
+          msg.contains('allowlist') ||
+          msg.contains('database error saving new user')) {
         return const AppException(
           'Your email or roll number is not on the approved 2nd-year class list.',
         );

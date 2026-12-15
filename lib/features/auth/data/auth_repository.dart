@@ -88,11 +88,14 @@ class SupabaseAuthRepository implements AuthRepository {
       if (user == null) {
         throw const AppException('Registration failed. Please try again.');
       }
+      if (response.session == null) {
+        throw const AppException(
+          'Account created! Please check your college email to verify, then log in.',
+        );
+      }
       final profile = await _fetchProfile(user.id);
       if (profile == null) {
-        throw const AppException(
-          'Registration succeeded. Please verify your email and log in.',
-        );
+        throw const AppException('Profile setup pending. Please log in again.');
       }
       return profile;
     } catch (e) {
@@ -171,12 +174,23 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   Future<StudentProfile?> _fetchProfile(String userId) async {
-    final data = await _client
+    final profileData = await _client
         .from('profiles')
-        .select('*, classes(name, semester), class_memberships(role, status)')
+        .select('*, classes(name, semester)')
         .eq('id', userId)
         .maybeSingle();
-    if (data == null) return null;
-    return StudentProfile.fromJson(data);
+    if (profileData == null) return null;
+
+    final membershipData = await _client
+        .from('class_memberships')
+        .select('role, status')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+    final merged = Map<String, dynamic>.from(profileData);
+    if (membershipData != null) {
+      merged['class_memberships'] = [membershipData];
+    }
+    return StudentProfile.fromJson(merged);
   }
 }

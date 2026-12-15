@@ -270,6 +270,53 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                 ),
               ),
+              const SizedBox(height: 22),
+              Text(
+                'About and support',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Material(
+                color: Theme.of(context).colorScheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  side: const BorderSide(color: AppTheme.border),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    ListTile(
+                      onTap: () => context.push(AppConstants.privacyRoute),
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: const Text(
+                        'Privacy Policy',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                    ),
+                    const Divider(height: 1, color: AppTheme.border),
+                    ListTile(
+                      onTap: () => context.push(AppConstants.termsRoute),
+                      leading: const Icon(Icons.gavel_outlined),
+                      title: const Text(
+                        'Terms of Service',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

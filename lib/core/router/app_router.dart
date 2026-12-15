@@ -15,6 +15,7 @@ import 'package:acadex/features/notes/view/note_details_screen.dart';
 import 'package:acadex/features/notes/view/notes_screen.dart';
 import 'package:acadex/features/notes/view/upload_notes_screen.dart';
 import 'package:acadex/features/notifications/view/notifications_screen.dart';
+import 'package:acadex/features/profile/view/legal_screen.dart';
 import 'package:acadex/features/profile/view/profile_screen.dart';
 import 'package:acadex/features/profile/view/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,7 +36,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           state.matchedLocation == AppConstants.registerRoute ||
           state.matchedLocation == AppConstants.forgotPasswordRoute;
 
-      if (!isAuthenticated && !isAuthRoute) {
+      if (!isAuthenticated &&
+          !isAuthRoute &&
+          state.matchedLocation != AppConstants.termsRoute &&
+          state.matchedLocation != AppConstants.privacyRoute) {
         return AppConstants.welcomeRoute;
       }
       if (isAuthenticated && isAuthRoute) {
@@ -153,6 +157,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppConstants.settingsRoute,
         name: 'settings',
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.termsRoute,
+        name: 'terms',
+        builder: (context, state) =>
+            const LegalScreen(type: LegalDocumentType.terms),
+      ),
+      GoRoute(
+        path: AppConstants.privacyRoute,
+        name: 'privacy',
+        builder: (context, state) =>
+            const LegalScreen(type: LegalDocumentType.privacy),
       ),
     ],
   );

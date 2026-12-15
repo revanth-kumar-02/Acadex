@@ -3,6 +3,7 @@ import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,6 +73,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     }
   }
 
+  (int bars, String label, Color color) _evaluatePasswordStrength(String pass) {
+    if (pass.isEmpty) {
+      return (0, 'Min 8 characters', AppTheme.border);
+    }
+    if (pass.length < 8) {
+      return (1, 'Weak', const Color(0xFFDC2626));
+    }
+    final hasLetter = RegExp(r'[A-Za-z]').hasMatch(pass);
+    final hasDigit = RegExp(r'\d').hasMatch(pass);
+    final hasSpecial = RegExp(r'[^A-Za-z0-9]').hasMatch(pass);
+    if (hasLetter && hasDigit && (hasSpecial || pass.length >= 10)) {
+      return (3, 'Strong', AppTheme.forestDark);
+    }
+    if (hasLetter && hasDigit) {
+      return (3, 'Strong', AppTheme.forestDark);
+    }
+    return (2, 'Fair', const Color(0xFFD97706));
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authViewModelProvider);
@@ -79,7 +99,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final errorMessage =
         _validationError ??
         (authState.hasError ? authState.error.toString() : null);
-    final passLen = _passwordController.text.length;
+    final (strengthBars, strengthLabel, strengthColor) =
+        _evaluatePasswordStrength(_passwordController.text);
 
     return Scaffold(
       body: SafeArea(
@@ -158,6 +179,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 hint: 'Create a password',
                 controller: _passwordController,
                 obscureText: _obscurePassword,
+                onChanged: (_) => setState(() {}),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscurePassword
@@ -179,8 +201,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: passLen >= 3
-                            ? AppTheme.forestDark
+                        color: strengthBars >= 1
+                            ? strengthColor
                             : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
@@ -191,8 +213,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: passLen >= 6
-                            ? AppTheme.forestDark
+                        color: strengthBars >= 2
+                            ? strengthColor
                             : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
@@ -203,19 +225,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     child: Container(
                       height: 4,
                       decoration: BoxDecoration(
-                        color: passLen >= 8
-                            ? AppTheme.forestDark
+                        color: strengthBars >= 3
+                            ? strengthColor
                             : AppTheme.border,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Min 8 characters',
+                  Text(
+                    strengthLabel,
                     style: TextStyle(
                       fontSize: 12,
-                      color: AppTheme.textSecondary,
+                      fontWeight: strengthBars > 0
+                          ? FontWeight.w600
+                          : FontWeight.w400,
+                      color: strengthBars > 0
+                          ? strengthColor
+                          : AppTheme.textSecondary,
                     ),
                   ),
                 ],
@@ -261,13 +288,41 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
-                    child: Text(
-                      'I agree to the Terms of Service and Privacy Policy.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.4,
-                        color: AppTheme.textSecondary,
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        text: 'I agree to the ',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.4,
+                          color: AppTheme.textSecondary,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: 'Terms of Service',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.textPrimary,
+                              decoration: TextDecoration.underline,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () =>
+                                  context.push(AppConstants.termsRoute),
+                          ),
+                          const TextSpan(text: ' and '),
+                          TextSpan(
+                            text: 'Privacy Policy',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.textPrimary,
+                              decoration: TextDecoration.underline,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () =>
+                                  context.push(AppConstants.privacyRoute),
+                          ),
+                          const TextSpan(text: '.'),
+                        ],
                       ),
                     ),
                   ),
