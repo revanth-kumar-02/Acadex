@@ -49,3 +49,8 @@ app.*.map.json
 
 # Environment secrets
 .env
+
+# Local student data & SQL exports
+*.pdf
+*.csv
+*.sql
