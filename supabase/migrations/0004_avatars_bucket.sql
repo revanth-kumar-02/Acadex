@@ -6,7 +6,7 @@ VALUES (
     'avatars',
     'avatars',
     true,
-    2097152,
+    5242880,
     ARRAY['image/jpeg', 'image/png', 'image/webp']
 )
 ON CONFLICT (id) DO NOTHING;

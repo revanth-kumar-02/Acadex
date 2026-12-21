@@ -276,19 +276,22 @@ class ProfileScreen extends ConsumerWidget {
                     _ProfileActionTile(
                       icon: Icons.person_outline,
                       title: 'Personal information',
-                      onTap: () => context.push(AppConstants.settingsRoute),
+                      onTap: () =>
+                          context.push(AppConstants.personalInfoRoute),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     _ProfileActionTile(
                       icon: Icons.shield_outlined,
                       title: 'Account security',
-                      onTap: () => context.push(AppConstants.settingsRoute),
+                      onTap: () =>
+                          context.push(AppConstants.accountSecurityRoute),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     _ProfileActionTile(
                       icon: Icons.notifications_none_rounded,
                       title: 'Notifications preferences',
-                      onTap: () => context.push(AppConstants.settingsRoute),
+                      onTap: () =>
+                          context.push(AppConstants.notificationPrefsRoute),
                     ),
                   ],
                 ),
@@ -443,10 +446,10 @@ class ProfileScreen extends ConsumerWidget {
     if (files.isEmpty) return;
     final file = files.first;
     final bytes = await file.readAsBytes();
-    if (bytes.length > 2 * 1024 * 1024) {
+    if (bytes.length > 5 * 1024 * 1024) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Avatar must be 2 MB or smaller.')),
+          const SnackBar(content: Text('Avatar must be 5 MB or smaller.')),
         );
       }
       return;

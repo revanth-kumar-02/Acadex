@@ -16,7 +16,10 @@ import 'package:acadex/features/notes/view/notes_screen.dart';
 import 'package:acadex/features/notes/view/upload_notes_screen.dart';
 import 'package:acadex/features/notifications/view/notifications_screen.dart';
 import 'package:acadex/features/profile/view/about_class_screen.dart';
+import 'package:acadex/features/profile/view/account_security_screen.dart';
 import 'package:acadex/features/profile/view/legal_screen.dart';
+import 'package:acadex/features/profile/view/notification_preferences_screen.dart';
+import 'package:acadex/features/profile/view/personal_information_screen.dart';
 import 'package:acadex/features/profile/view/profile_screen.dart';
 import 'package:acadex/features/profile/view/settings_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -202,6 +205,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppConstants.aboutClassRoute,
         name: 'aboutClass',
         builder: (context, state) => const AboutClassScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.personalInfoRoute,
+        name: 'personalInformation',
+        builder: (context, state) => const PersonalInformationScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.accountSecurityRoute,
+        name: 'accountSecurity',
+        builder: (context, state) => const AccountSecurityScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.notificationPrefsRoute,
+        name: 'notificationPreferences',
+        builder: (context, state) => const NotificationPreferencesScreen(),
       ),
       GoRoute(
         path: AppConstants.termsRoute,
