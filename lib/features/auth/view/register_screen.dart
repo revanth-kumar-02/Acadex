@@ -84,7 +84,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       if (!mounted) return;
       switch (result) {
         case RegistrationSuccess():
-          context.go(AppConstants.homeRoute);
+          // appRouterProvider's refreshListenable automatically redirects
+          // from /register to /home once authViewModelProvider emits AsyncData.
+          break;
         case RegistrationEmailVerificationRequired(:final email):
           setState(() {
             _pendingVerificationEmail = email;
