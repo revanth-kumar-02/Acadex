@@ -2,6 +2,7 @@ import 'package:acadex/core/constants/app_constants.dart';
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/utils/validators.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/auth/data/auth_repository.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   bool _agreedToTerms = false;
+  bool _isSubmitting = false;
+  bool _isResending = false;
   String? _validationError;
+  String? _pendingVerificationEmail;
+  String? _infoMessage;
 
   @override
   void dispose() {
@@ -55,22 +60,77 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final err =
         nameErr ?? emailErr ?? rollErr ?? passErr ?? confirmErr ?? termsErr;
     if (err != null) {
-      setState(() => _validationError = err);
+      setState(() {
+        _validationError = err;
+        _infoMessage = null;
+      });
       return;
     }
-    setState(() => _validationError = null);
+    setState(() {
+      _validationError = null;
+      _infoMessage = null;
+      _isSubmitting = true;
+    });
 
-    final ok = await ref
-        .read(authViewModelProvider.notifier)
-        .register(
-          fullName: _nameController.text,
-          email: _emailController.text,
-          rollNumber: _rollController.text,
-          password: _passwordController.text,
-        );
-    if (ok && mounted) {
-      context.go(AppConstants.homeRoute);
+    try {
+      final result = await ref
+          .read(authViewModelProvider.notifier)
+          .register(
+            fullName: _nameController.text,
+            email: _emailController.text,
+            rollNumber: _rollController.text,
+            password: _passwordController.text,
+          );
+      if (!mounted) return;
+      switch (result) {
+        case RegistrationSuccess():
+          context.go(AppConstants.homeRoute);
+        case RegistrationEmailVerificationRequired(:final email):
+          setState(() {
+            _pendingVerificationEmail = email;
+            _infoMessage =
+                'Verification email sent to $email. Please verify your email before logging in.';
+          });
+        case RegistrationMembershipPending():
+          setState(() {
+            _infoMessage =
+                'Account created, but your class membership is pending approval.';
+          });
+        case RegistrationProfilePending():
+          setState(() {
+            _validationError =
+                'Account created, but profile setup is still pending. Please try logging in again shortly.';
+          });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _validationError = e.toString());
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
     }
+  }
+
+  Future<void> _resendVerification() async {
+    final email = _pendingVerificationEmail;
+    if (email == null || _isResending) return;
+    setState(() {
+      _isResending = true;
+      _validationError = null;
+    });
+    final err = await ref
+        .read(authViewModelProvider.notifier)
+        .resendVerificationEmail(email);
+    if (!mounted) return;
+    setState(() {
+      _isResending = false;
+      if (err != null) {
+        _validationError = err;
+      } else {
+        _infoMessage = 'Verification email resent to $email.';
+      }
+    });
   }
 
   (int bars, String label, Color color) _evaluatePasswordStrength(String pass) {
@@ -94,11 +154,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authViewModelProvider);
-    final isLoading = authState.isLoading;
-    final errorMessage =
-        _validationError ??
-        (authState.hasError ? authState.error.toString() : null);
+    final isLoading = _isSubmitting;
+    final errorMessage = _validationError;
     final (strengthBars, strengthLabel, strengthColor) =
         _evaluatePasswordStrength(_passwordController.text);
 
@@ -136,6 +193,38 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 'Create your account to get started.',
                 style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
               ),
+              if (_infoMessage != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEBF5EE),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _infoMessage!,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppTheme.forestDark,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+              if (_pendingVerificationEmail != null) ...[
+                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: _isResending ? null : _resendVerification,
+                  child: Text(
+                    _isResending ? 'Resending...' : 'Resend Verification Email',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                FilledButton(
+                  onPressed: () => context.go(AppConstants.loginRoute),
+                  child: const Text('Return to Login'),
+                ),
+              ],
               if (errorMessage != null) ...[
                 const SizedBox(height: 14),
                 Container(

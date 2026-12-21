@@ -27,7 +27,7 @@ class _FakeAuthRepo implements AuthRepository {
   Future<StudentProfile?> getCurrentProfile() async => _current;
 
   @override
-  Future<StudentProfile> register({
+  Future<RegistrationResult> register({
     required String fullName,
     required String email,
     required String rollNumber,
@@ -47,8 +47,11 @@ class _FakeAuthRepo implements AuthRepository {
       email: email,
       rollNumber: rollNumber,
     );
-    return _current!;
+    return RegistrationSuccess(_current!);
   }
+
+  @override
+  Future<void> resendVerificationEmail(String email) async {}
 
   @override
   Future<StudentProfile> signIn({

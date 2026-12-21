@@ -1,9 +1,33 @@
-import 'dart:typed_data';
-
 import 'package:acadex/core/config/supabase_config.dart';
 import 'package:acadex/core/errors/app_exception.dart';
 import 'package:acadex/features/auth/model/student_profile.dart';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Outcome of a student registration attempt.
+sealed class RegistrationResult {
+  const RegistrationResult();
+}
+
+final class RegistrationSuccess extends RegistrationResult {
+  const RegistrationSuccess(this.profile);
+  final StudentProfile profile;
+}
+
+final class RegistrationEmailVerificationRequired extends RegistrationResult {
+  const RegistrationEmailVerificationRequired(this.email);
+  final String email;
+}
+
+final class RegistrationMembershipPending extends RegistrationResult {
+  const RegistrationMembershipPending(this.profile);
+  final StudentProfile profile;
+}
+
+final class RegistrationProfilePending extends RegistrationResult {
+  const RegistrationProfilePending(this.email);
+  final String email;
+}
 
 abstract interface class AuthRepository {
   Future<StudentProfile?> getCurrentProfile();
@@ -11,12 +35,13 @@ abstract interface class AuthRepository {
     required String email,
     required String password,
   });
-  Future<StudentProfile> register({
+  Future<RegistrationResult> register({
     required String fullName,
     required String email,
     required String rollNumber,
     required String password,
   });
+  Future<void> resendVerificationEmail(String email);
   Future<void> sendPasswordReset(String email);
   Future<StudentProfile> updateProfileName(String fullName);
   Future<StudentProfile> uploadAvatar({
@@ -72,32 +97,69 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<StudentProfile> register({
+  Future<RegistrationResult> register({
     required String fullName,
     required String email,
     required String rollNumber,
     required String password,
   }) async {
+    final trimmedEmail = email.trim();
+    if (kDebugMode) {
+      debugPrint('[Auth] register started for $trimmedEmail');
+    }
     try {
       final response = await _client.auth.signUp(
-        email: email.trim(),
+        email: trimmedEmail,
         password: password,
         data: {'full_name': fullName.trim(), 'roll_number': rollNumber.trim()},
       );
       final user = response.user;
+      final hasSession = response.session != null;
+      if (kDebugMode) {
+        debugPrint(
+          '[Auth] signUp response received: '
+          'userCreated=${user != null} hasSession=$hasSession '
+          'emailConfirmed=${user?.emailConfirmedAt != null}',
+        );
+      }
       if (user == null) {
         throw const AppException('Registration failed. Please try again.');
       }
-      if (response.session == null) {
-        throw const AppException(
-          'Account created! Please check your college email to verify, then log in.',
-        );
+      if (!hasSession) {
+        if (kDebugMode) {
+          debugPrint('[Auth] email verification required for $trimmedEmail');
+        }
+        return RegistrationEmailVerificationRequired(trimmedEmail);
       }
       final profile = await _fetchProfile(user.id);
-      if (profile == null) {
-        throw const AppException('Profile setup pending. Please log in again.');
+      if (kDebugMode) {
+        debugPrint(
+          '[Auth] profile lookup after signup: '
+          'found=${profile != null} approved=${profile?.isApproved ?? false}',
+        );
       }
-      return profile;
+      if (profile == null) {
+        return RegistrationProfilePending(trimmedEmail);
+      }
+      if (!profile.isApproved) {
+        return RegistrationMembershipPending(profile);
+      }
+      return RegistrationSuccess(profile);
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('[Auth] register failed: ${e.runtimeType}');
+      }
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<void> resendVerificationEmail(String email) async {
+    try {
+      await _client.auth.resend(type: OtpType.signup, email: email.trim());
+      if (kDebugMode) {
+        debugPrint('[Auth] verification email resent');
+      }
     } catch (e) {
       throw AppException.from(e);
     }

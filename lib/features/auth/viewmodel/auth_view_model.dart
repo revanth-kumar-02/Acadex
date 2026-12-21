@@ -24,24 +24,33 @@ class AuthViewModel extends AsyncNotifier<StudentProfile?> {
     return !state.hasError && state.value != null;
   }
 
-  Future<bool> register({
+  Future<RegistrationResult> register({
     required String fullName,
     required String email,
     required String rollNumber,
     required String password,
   }) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(
-      () => ref
-          .read(authRepositoryProvider)
-          .register(
-            fullName: fullName,
-            email: email,
-            rollNumber: rollNumber,
-            password: password,
-          ),
-    );
-    return !state.hasError && state.value != null;
+    final result = await ref
+        .read(authRepositoryProvider)
+        .register(
+          fullName: fullName,
+          email: email,
+          rollNumber: rollNumber,
+          password: password,
+        );
+    if (result is RegistrationSuccess) {
+      state = AsyncData(result.profile);
+    }
+    return result;
+  }
+
+  Future<String?> resendVerificationEmail(String email) async {
+    try {
+      await ref.read(authRepositoryProvider).resendVerificationEmail(email);
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
   }
 
   Future<String?> sendPasswordReset(String email) async {

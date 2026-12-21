@@ -18,32 +18,71 @@ import 'package:acadex/features/notifications/view/notifications_screen.dart';
 import 'package:acadex/features/profile/view/legal_screen.dart';
 import 'package:acadex/features/profile/view/profile_screen.dart';
 import 'package:acadex/features/profile/view/settings_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+/// Notifies GoRouter to re-evaluate redirects without recreating the router.
+class _AuthRouterRefreshNotifier extends ChangeNotifier {
+  _AuthRouterRefreshNotifier(Ref ref) {
+    ref.listen<AsyncValue<dynamic>>(authViewModelProvider, (prev, next) {
+      if (kDebugMode) {
+        debugPrint(
+          '[AuthRouter] authState changed: '
+          'loading=${next.isLoading} hasValue=${next.value != null} hasError=${next.hasError}',
+        );
+      }
+      notifyListeners();
+    });
+  }
+}
+
 /// Centralized router provider wiring all 15 Acadex screens.
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authViewModelProvider);
+  final refreshNotifier = _AuthRouterRefreshNotifier(ref);
+  ref.onDispose(refreshNotifier.dispose);
 
   return GoRouter(
     initialLocation: AppConstants.homeRoute,
+    refreshListenable: refreshNotifier,
     redirect: (context, state) {
-      if (!SupabaseConfig.isConfigured || authState.isLoading) return null;
+      final authState = ref.read(authViewModelProvider);
+      final location = state.matchedLocation;
+
+      if (!SupabaseConfig.isConfigured || authState.isLoading) {
+        if (kDebugMode) {
+          debugPrint(
+            '[AuthRouter] redirect skipped (configured=${SupabaseConfig.isConfigured}, '
+            'loading=${authState.isLoading}, location=$location)',
+          );
+        }
+        return null;
+      }
+
       final isAuthenticated = authState.value != null;
       final isAuthRoute =
-          state.matchedLocation == AppConstants.welcomeRoute ||
-          state.matchedLocation == AppConstants.loginRoute ||
-          state.matchedLocation == AppConstants.registerRoute ||
-          state.matchedLocation == AppConstants.forgotPasswordRoute;
+          location == AppConstants.welcomeRoute ||
+          location == AppConstants.loginRoute ||
+          location == AppConstants.registerRoute ||
+          location == AppConstants.forgotPasswordRoute;
 
       if (!isAuthenticated &&
           !isAuthRoute &&
-          state.matchedLocation != AppConstants.termsRoute &&
-          state.matchedLocation != AppConstants.privacyRoute) {
+          location != AppConstants.termsRoute &&
+          location != AppConstants.privacyRoute) {
+        if (kDebugMode) {
+          debugPrint('[AuthRouter] redirect: $location -> ${AppConstants.welcomeRoute} (unauthenticated)');
+        }
         return AppConstants.welcomeRoute;
       }
       if (isAuthenticated && isAuthRoute) {
+        if (kDebugMode) {
+          debugPrint('[AuthRouter] redirect: $location -> ${AppConstants.homeRoute} (authenticated)');
+        }
         return AppConstants.homeRoute;
+      }
+      if (kDebugMode) {
+        debugPrint('[AuthRouter] redirect: stay on $location (authenticated=$isAuthenticated)');
       }
       return null;
     },
