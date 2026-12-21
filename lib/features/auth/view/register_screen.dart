@@ -6,6 +6,7 @@ import 'package:acadex/features/auth/data/auth_repository.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -84,6 +85,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       if (!mounted) return;
       switch (result) {
         case RegistrationSuccess():
+          TextInput.finishAutofillContext();
           // appRouterProvider's refreshListenable automatically redirects
           // from /register to /home once authViewModelProvider emits AsyncData.
           break;
@@ -246,43 +248,57 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
               ],
               const SizedBox(height: 24),
-              ClassLabeledField(
-                label: 'Full Name',
-                hint: 'Enter your full name',
-                controller: _nameController,
-              ),
-              const SizedBox(height: 16),
-              ClassLabeledField(
-                label: 'College Email',
-                hint: 'Enter your college email',
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-              ),
-              const SizedBox(height: 16),
-              ClassLabeledField(
-                label: 'Roll Number',
-                hint: 'Enter your roll number',
-                controller: _rollController,
-              ),
-              const SizedBox(height: 16),
-              ClassLabeledField(
-                label: 'Password',
-                hint: 'Create a password',
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                onChanged: (_) => setState(() {}),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscurePassword
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined,
-                    color: AppTheme.textSecondary,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
-                  },
+              AutofillGroup(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ClassLabeledField(
+                      label: 'Full Name',
+                      hint: 'Enter your full name',
+                      controller: _nameController,
+                      autofillHints: const [AutofillHints.name],
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    ClassLabeledField(
+                      label: 'College Email',
+                      hint: 'Enter your college email',
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    ClassLabeledField(
+                      label: 'Roll Number',
+                      hint: 'Enter your roll number',
+                      controller: _rollController,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    ClassLabeledField(
+                      label: 'Password',
+                      hint: 'Create a password',
+                      controller: _passwordController,
+                      obscureText: _obscurePassword,
+                      autofillHints: const [AutofillHints.newPassword],
+                      textInputAction: TextInputAction.next,
+                      onChanged: (_) => setState(() {}),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: AppTheme.textSecondary,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _obscurePassword = !_obscurePassword;
+                          });
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 10),

@@ -87,23 +87,54 @@ class ProfileScreen extends ConsumerWidget {
                     GestureDetector(
                       onTap: profile == null
                           ? null
-                          : () => _pickAndUploadAvatar(context, ref),
-                      child: CircleAvatar(
-                        radius: 36,
-                        backgroundColor: const Color(0xFFDCE6DE),
-                        backgroundImage: profile?.avatarUrl != null
-                            ? NetworkImage(profile!.avatarUrl!)
-                            : null,
-                        child: profile?.avatarUrl == null
-                            ? Text(
-                                initials,
-                                style: const TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppTheme.textPrimary,
+                          : () => _showAvatarOptionsSheet(
+                              context,
+                              ref,
+                              hasAvatar: profile.avatarUrl != null,
+                            ),
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          CircleAvatar(
+                            radius: 40,
+                            backgroundColor: const Color(0xFFDCE6DE),
+                            backgroundImage: profile?.avatarUrl != null
+                                ? NetworkImage(profile!.avatarUrl!)
+                                : null,
+                            child: profile?.avatarUrl == null
+                                ? Text(
+                                    initials,
+                                    style: const TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppTheme.textPrimary,
+                                    ),
+                                  )
+                                : null,
+                          ),
+                          if (profile != null)
+                            Positioned(
+                              right: -2,
+                              bottom: -2,
+                              child: Container(
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.forestDark,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: AppTheme.surface,
+                                    width: 2,
+                                  ),
                                 ),
-                              )
-                            : null,
+                                child: const Icon(
+                                  Icons.camera_alt_outlined,
+                                  size: 14,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -284,7 +315,7 @@ class ProfileScreen extends ConsumerWidget {
                     _ProfileActionTile(
                       icon: Icons.info_outline_rounded,
                       title: 'About Class',
-                      onTap: () => context.push(AppConstants.settingsRoute),
+                      onTap: () => context.push(AppConstants.aboutClassRoute),
                     ),
                     const Divider(height: 1, color: AppTheme.border),
                     _ProfileActionTile(
@@ -332,7 +363,82 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _pickAndUploadAvatar(BuildContext context, WidgetRef ref) async {
+  Future<void> _showAvatarOptionsSheet(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool hasAvatar,
+  }) async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Choose from gallery'),
+              onTap: () => Navigator.of(sheetContext).pop('gallery'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt_outlined),
+              title: const Text('Take a photo'),
+              onTap: () => Navigator.of(sheetContext).pop('camera'),
+            ),
+            if (hasAvatar)
+              ListTile(
+                leading: const Icon(
+                  Icons.delete_outline_rounded,
+                  color: Color(0xFFB91C1C),
+                ),
+                title: const Text(
+                  'Remove current profile picture',
+                  style: TextStyle(color: Color(0xFFB91C1C)),
+                ),
+                onTap: () => Navigator.of(sheetContext).pop('remove'),
+              ),
+            ListTile(
+              leading: const Icon(Icons.close_rounded),
+              title: const Text('Cancel'),
+              onTap: () => Navigator.of(sheetContext).pop(),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (!context.mounted || action == null) return;
+    if (action == 'gallery') {
+      await _pickPreviewAndUploadAvatar(context, ref);
+    } else if (action == 'camera') {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Camera capture requires adding image_picker. Use Choose from gallery for now.',
+          ),
+        ),
+      );
+    } else if (action == 'remove') {
+      try {
+        await ref.read(authViewModelProvider.notifier).removeAvatar();
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Profile picture removed.')),
+          );
+        }
+      } catch (e) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(e.toString())));
+        }
+      }
+    }
+  }
+
+  Future<void> _pickPreviewAndUploadAvatar(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
     final files = await FilePicker.pickFiles(type: FileType.image);
     if (files.isEmpty) return;
     final file = files.first;
@@ -345,10 +451,41 @@ class ProfileScreen extends ConsumerWidget {
       }
       return;
     }
+    if (!context.mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Preview profile picture'),
+        content: Center(
+          heightFactor: 1,
+          child: CircleAvatar(
+            radius: 56,
+            backgroundColor: const Color(0xFFDCE6DE),
+            backgroundImage: MemoryImage(bytes),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Upload'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
     try {
       await ref
           .read(authViewModelProvider.notifier)
           .uploadAvatar(bytes: bytes, fileName: file.name);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profile picture updated.')),
+        );
+      }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
@@ -362,34 +499,117 @@ class ProfileScreen extends ConsumerWidget {
     WidgetRef ref,
     String currentName,
   ) async {
-    final controller = TextEditingController(text: currentName);
-    await showDialog<void>(
+    final saved = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Edit Full Name'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(hintText: 'Enter full name'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+      builder: (_) => _EditProfileDialog(currentName: currentName),
+    );
+    if (saved == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profile updated successfully.')),
+      );
+    }
+  }
+}
+
+class _EditProfileDialog extends ConsumerStatefulWidget {
+  const _EditProfileDialog({required this.currentName});
+
+  final String currentName;
+
+  @override
+  ConsumerState<_EditProfileDialog> createState() => _EditProfileDialogState();
+}
+
+class _EditProfileDialogState extends ConsumerState<_EditProfileDialog> {
+  late final TextEditingController _controller;
+  bool _isSaving = false;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.currentName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_isSaving) return;
+    final next = _controller.text.trim();
+    if (next.isEmpty) {
+      setState(() => _errorMessage = 'Full name cannot be empty.');
+      return;
+    }
+    setState(() {
+      _isSaving = true;
+      _errorMessage = null;
+    });
+    try {
+      await ref.read(authViewModelProvider.notifier).updateName(next);
+      if (!mounted) return;
+      Navigator.of(context).pop(true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isSaving = false;
+        _errorMessage = e.toString();
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit Full Name'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _controller,
+            enabled: !_isSaving,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            decoration: const InputDecoration(hintText: 'Enter full name'),
+            onSubmitted: (_) => _save(),
           ),
-          FilledButton(
-            onPressed: () async {
-              final next = controller.text.trim();
-              if (next.isNotEmpty) {
-                await ref.read(authViewModelProvider.notifier).updateName(next);
-              }
-              if (dialogContext.mounted) Navigator.pop(dialogContext);
-            },
-            child: const Text('Save'),
-          ),
+          if (_errorMessage != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _errorMessage!,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Color(0xFF991B1B),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
         ],
       ),
+      actions: [
+        TextButton(
+          onPressed: _isSaving ? null : () => Navigator.of(context).pop(false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _isSaving ? null : _save,
+          child: _isSaving
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : const Text('Save'),
+        ),
+      ],
     );
-    controller.dispose();
   }
 }
 

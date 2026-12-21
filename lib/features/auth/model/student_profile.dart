@@ -33,7 +33,11 @@ class StudentProfile {
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
-  StudentProfile copyWith({String? fullName, String? avatarUrl}) {
+  StudentProfile copyWith({
+    String? fullName,
+    String? avatarUrl,
+    bool clearAvatarUrl = false,
+  }) {
     return StudentProfile(
       id: id,
       classId: classId,
@@ -44,7 +48,7 @@ class StudentProfile {
       rollNumber: rollNumber,
       role: role,
       membershipStatus: membershipStatus,
-      avatarUrl: avatarUrl ?? this.avatarUrl,
+      avatarUrl: clearAvatarUrl ? null : (avatarUrl ?? this.avatarUrl),
     );
   }
 

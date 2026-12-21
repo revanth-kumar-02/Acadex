@@ -78,6 +78,12 @@ class _FakeAuthRepo implements AuthRepository {
     required Uint8List bytes,
     required String fileName,
   }) async => _current!;
+
+  @override
+  Future<StudentProfile> removeAvatar() async {
+    _current = _current!.copyWith(clearAvatarUrl: true);
+    return _current!;
+  }
 }
 
 class _FakeAssignmentsRepo implements AssignmentsRepository {

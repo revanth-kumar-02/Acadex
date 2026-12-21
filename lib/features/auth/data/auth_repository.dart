@@ -48,6 +48,7 @@ abstract interface class AuthRepository {
     required Uint8List bytes,
     required String fileName,
   });
+  Future<StudentProfile> removeAvatar();
   Future<void> signOut();
 }
 
@@ -214,10 +215,32 @@ class SupabaseAuthRepository implements AuthRepository {
             bytes,
             fileOptions: const FileOptions(upsert: true),
           );
-      final publicUrl = _client.storage.from('avatars').getPublicUrl(path);
+      final publicUrl =
+          '${_client.storage.from('avatars').getPublicUrl(path)}?t=${DateTime.now().millisecondsSinceEpoch}';
       await _client
           .from('profiles')
           .update({'avatar_url': publicUrl})
+          .eq('id', user.id);
+      final updated = await _fetchProfile(user.id);
+      if (updated == null) {
+        throw const AppException('Unable to reload profile.');
+      }
+      return updated;
+    } catch (e) {
+      throw AppException.from(e);
+    }
+  }
+
+  @override
+  Future<StudentProfile> removeAvatar() async {
+    try {
+      final user = _client.auth.currentUser;
+      if (user == null) {
+        throw const AppException('Session expired. Please log in again.');
+      }
+      await _client
+          .from('profiles')
+          .update({'avatar_url': null})
           .eq('id', user.id);
       final updated = await _fetchProfile(user.id);
       if (updated == null) {

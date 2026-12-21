@@ -15,6 +15,7 @@ import 'package:acadex/features/notes/view/note_details_screen.dart';
 import 'package:acadex/features/notes/view/notes_screen.dart';
 import 'package:acadex/features/notes/view/upload_notes_screen.dart';
 import 'package:acadex/features/notifications/view/notifications_screen.dart';
+import 'package:acadex/features/profile/view/about_class_screen.dart';
 import 'package:acadex/features/profile/view/legal_screen.dart';
 import 'package:acadex/features/profile/view/profile_screen.dart';
 import 'package:acadex/features/profile/view/settings_screen.dart';
@@ -196,6 +197,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppConstants.settingsRoute,
         name: 'settings',
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.aboutClassRoute,
+        name: 'aboutClass',
+        builder: (context, state) => const AboutClassScreen(),
       ),
       GoRoute(
         path: AppConstants.termsRoute,
