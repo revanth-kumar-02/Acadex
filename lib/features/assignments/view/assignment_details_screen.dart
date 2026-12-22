@@ -1,6 +1,8 @@
 import 'package:acadex/core/theme/app_theme.dart';
 import 'package:acadex/core/widgets/class_components.dart';
+import 'package:acadex/features/assignments/data/class_ai_service.dart';
 import 'package:acadex/features/assignments/model/assignment_model.dart';
+import 'package:acadex/features/assignments/view/class_ai_sheet.dart';
 import 'package:acadex/features/assignments/viewmodel/assignments_view_model.dart';
 import 'package:acadex/features/auth/viewmodel/auth_view_model.dart';
 import 'package:flutter/material.dart';
@@ -257,6 +259,35 @@ class AssignmentDetailsScreen extends ConsumerWidget {
                         assignment.description,
                         style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
+                    ),
+                    const SizedBox(height: 22),
+                    const Text(
+                      'Ask Class AI',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final action in ClassAiAction.values)
+                          ActionChip(
+                            avatar: const Icon(
+                              Icons.auto_awesome_rounded,
+                              size: 16,
+                              color: AppTheme.forestDark,
+                            ),
+                            label: Text(action.label),
+                            onPressed: () => showClassAiSheet(
+                              context: context,
+                              assignmentId: assignment.id,
+                              action: action,
+                            ),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: 22),
                     const Text(

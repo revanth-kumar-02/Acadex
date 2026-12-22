@@ -58,10 +58,13 @@ class SupabaseAssignmentsRepository implements AssignmentsRepository {
   }) async {
     if (!SupabaseConfig.isConfigured || classId.isEmpty) return const [];
     try {
+      final today = DateTime.now().toIso8601String().split('T').first;
       final rows = await _client
           .from('assignments')
           .select('*, profiles(full_name)')
           .eq('class_id', classId)
+          .eq('status', 'active')
+          .gte('deadline', today)
           .order('created_at', ascending: false)
           .range(offset, offset + limit - 1);
       return rows.map(AssignmentModel.fromJson).toList();
